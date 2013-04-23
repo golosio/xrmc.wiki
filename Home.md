@@ -1,8 +1,14 @@
 # XRMC: X-Ray Monte Carlo
 
-__XRMC__ is a Monte Carlo program for accurate simulation of X-ray imaging and spectroscopy experiments in heterogeneous samples. The use of the Monte Carlo method makes the code suitable for the detailed simulation of complex experiments on generic samples. Variance reduction techniques are used for reducing considerably the computation time compared to general purpose Monte Carlo programs. The program is written in c++ and has been tested on Linux, Mac OS X and MS Windows platforms.
+__XRMC__ is a Monte Carlo program for accurate simulation of X-ray imaging and spectroscopy experiments in heterogeneous samples. The use of the Monte Carlo method makes the code suitable for the detailed simulation of complex experiments on generic samples. Variance reduction techniques are used for reducing considerably the computation time compared to general purpose Monte Carlo programs. The program is written in C++ and has been tested on Linux, Mac OS X and MS Windows platforms.
+
+The source code and the binary packages come with several examples and a detailed tutorial describing how to use the package.
+
+XRMC is released under the terms of the [GPLv3](http://www.gnu.org/copyleft/gpl.html)
 
 ## Installation instructions
+
+The source code and binary packages are hosted by the X-ray Microspectroscopy and Imaging Group of Ghent University: [XRMC downloads](http://lvserver.ugent.be/xrmc/files)
 
 ### Compiling from source
 
@@ -78,4 +84,47 @@ The XMI-MSIM plug-in can be installed by executing
 
 > `sudo apt-get install xrmc-xmimsim`
 
- 
+## Features
+
+### Source
+
+* Monochromatic or polychromatic
+* Spectrum and polarization read from datafile
+* Position and divergence can be defined
+* X-ray tube systems as well as synchrotron sources can be defined
+
+### Sample: geometric description
+
+* Geometric shapes defined using QUADRICS (planes, cylinders, ellipsoids,…)
+* Objects defined by specifying the quadrics at their boundaries
+* Composition and density defined for each object
+
+### Detector
+
+* Single element or detector array
+* Detector position, orientation, pixel size
+* Minimum energy, maximum energy and binning can be defined
+* Each pixel can emulate a MCA
+* ED-XRF detector convolution routines using the [XMI-MSIM plug-in](https://github.com/tschoonj/xmimsim)
+
+### Interaction types
+
+* Photoelectric absorption, fluorescent emission: K and L lines
+* Rayleigh (elastic) scattering
+* Compton (inelastic) scattering
+* Data and calculations based on [xraylib](https://github.com/tschoonj/xraylib)
+
+### Upcoming
+
+* [Graphical User Interface](https://github.com/golosio/XRayStudio)
+* Voxel based description of the sample
+* Phase contrast imaging simulation
+* Dose calculation
+
+## Example of simulated radiographic images
+
+![Example of simulated radiographic images](http://lvserver.ugent.be/xrmc/XRMC_files/examples.png)
+
+## Comparison between the simulated and the measured spectrum in a fluorescence spectroscopy experiment
+
+![Comparison between the simulated and the measured spectrum in a fluorescence spectroscopy experiment](http://lvserver.ugent.be/xrmc/XRMC_files/fluor.png)
