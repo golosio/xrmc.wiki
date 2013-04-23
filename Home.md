@@ -8,7 +8,7 @@ XRMC is released under the terms of the [GPLv3](http://www.gnu.org/copyleft/gpl.
 
 ## Installation instructions
 
-The source code and binary packages are hosted by the X-ray Microspectroscopy and Imaging Group of Ghent University: [XRMC downloads](http://lvserver.ugent.be/xrmc/files)
+**The source code and binary packages are hosted by the X-ray Microspectroscopy and Imaging Group of Ghent University: [XRMC downloads](http://lvserver.ugent.be/xrmc/files)**
 
 ### Compiling from source
 
