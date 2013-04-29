@@ -1,4 +1,4 @@
-# XRMC: X-Ray Monte Carlo
+# XRMC: X-Ray Monte Carlo #
 
 __XRMC__ is a Monte Carlo program for accurate simulation of X-ray imaging and spectroscopy experiments in heterogeneous samples. The use of the Monte Carlo method makes the code suitable for the detailed simulation of complex experiments on generic samples. Variance reduction techniques are used for reducing considerably the computation time compared to general purpose Monte Carlo programs. The program is written in C++ and has been tested on Linux, Mac OS X and MS Windows platforms.
 
@@ -8,25 +8,51 @@ XRMC is released under the terms of the [GPLv3](http://www.gnu.org/copyleft/gpl.
 
 ## Installation instructions
 
-**The source code and binary packages are hosted by the X-ray Microspectroscopy and Imaging Group of Ghent University: [XRMC downloads](http://lvserver.ugent.be/xrmc/files)**
+1. [Compiling from source](#compile_from_source)  
+2. [Windows installer](#windows_binaries)  
+3. [Linux binary packages](#linux_packages): [Fedora, Centos and Scientific Linux](#rpm_packages) and [Debian and Ubuntu](#deb_packages)
+4. [Mac OS X](#macports)  
 
-### Compiling from source
+### <a id="compile_from_source"></a>Compiling from source
 
+The source code can be downloaded from the **[XRMC downloads](http://lvserver.ugent.be/xrmc/files)** repository.
 In order to compile the software from source, please ensure that you have [xraylib](https://github.com/tschoonj/xraylib) installed, as well as a C++ compiler with OpenMP support (3.0 or higher).
 We are currently extending the functionality of the program through the use of plug-ins. So far one plug-in has been written that allows for the simulation of ED-XRF detector response functions. Support for this plug-in requires that [XMI-MSIM](https://github.com/tschoonj/xmimsim) is installed at compile time.
 
-### Windows binaries
+After downloading the tarball, unpack and compile the source code using the following commands:
+
+> `unzip xrmc-version.tar.gz`
+
+> `tar xvf xrmc-version.tar`
+
+> `cd xrmc-version`
+
+> `./configure`
+
+> `make`
+
+Optional, but recommended is to check if the compilation went well:
+
+> `make check`
+
+Depending on the requested install location, it may be necessary to perform the installation as a user with administrative privileges
+
+> `make install`
+
+### <a id="windows_binaries"></a>Windows installer
 
 An installer has been written that will facilitate deployment on the Windows operating system. Currently the included binaries are 32-bit only. The installation wizard will download and install its dependencies if necessary and/or required (xraylib and XMI-MSIM).
+The Windows installer can be downloaded from **[XRMC downloads](http://lvserver.ugent.be/xrmc/files)** repository.
+
 After installation, the user can launch simulations from the command-line through executing.
 
 > `xrmc.exe inputfile`
 
 The software can be easily removed using the Add/Remove Software utility in Control Panel
 
-### Linux
+### <a id="linux_packages"></a>Linux
 
-#### Fedora, Centos, Scientific Linux
+#### <a id="rpm_packages"></a>Fedora, Centos, Scientific Linux
 
 To facilitate the installation on RPM based Linux distributions, the package includes a spec file which can be used to produce RPM packages for linux distributions that support them (Fedora, Red Hat etc). The developers have built 64-bit RPM packages of XRMC for the Fedora 16/17/18 and Redhat EL/CentOS/Scientific Linux 6 distributions. These can be downloaded from the RPM repository that is hosted by the X-ray Microspectroscopy and Imaging research group of Ghent University. Access to this repository can be obtained as follows for Fedora distros:
 
@@ -48,9 +74,9 @@ The XMI-MSIM plug-in can be installed with:
 
 > `su -c 'yum install xrmc-xmimsim'`
 
-#### Debian and Ubuntu
+#### <a id="deb_packages"></a>Debian and Ubuntu
 
-Packages were created for Debian and Ubuntu. Currently the following flavors are supported: Debian Squeeze, Ubuntu 12.04 Precise (LTS) and Ubuntu 12.10 Quantal.
+Packages were created for Debian and Ubuntu. Currently the following flavors are supported: Debian Squeeze, Ubuntu 12.04 Precise (LTS), Ubuntu 12.10 Quantal and Ubuntu 13.04 Raring.
 In order to access these packages using your favorite package manager, execute the following command to import our public key:
 
 > `curl http://lvserver.ugent.be/apt/xmi.packages.key | sudo apt-key add -`
@@ -72,6 +98,11 @@ Ubuntu Quantal 12.10:
     deb [arch=amd64] http://lvserver.ugent.be/apt/ubuntu quantal stable  
     deb-src http://lvserver.ugent.be/apt/ubuntu quantal stable  
 
+Ubuntu Quantal 13.04:
+
+    deb [arch=amd64] http://lvserver.ugent.be/apt/ubuntu raring stable  
+    deb-src http://lvserver.ugent.be/apt/ubuntu raring stable  
+
 When the sources.list file contains the correct download locations, update the apt cache by running:
 
 > `sudo apt-get update`
@@ -83,6 +114,11 @@ After this, one can install XRMC by executing the following command:
 The XMI-MSIM plug-in can be installed by executing 
 
 > `sudo apt-get install xrmc-xmimsim`
+
+### <a id="macports"></a>Mac OS X
+
+A request has been submitted to [Macports](www.macports.org) for inclusion of XRMC into their repository. Installation instructions will be given when the package has been accepted. Until then, please compile XRMC from source according to the instructions in 
+
 
 ## Features
 
