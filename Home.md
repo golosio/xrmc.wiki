@@ -8,10 +8,10 @@ XRMC is released under the terms of the [GPLv3](http://www.gnu.org/copyleft/gpl.
 
 ## Installation instructions
 
-1. [Compiling from source](#compile_from_source)  
-2. [Windows installer](#windows_binaries)  
-3. [Linux binary packages](#linux_packages): [Fedora, Centos and Scientific Linux](#rpm_packages) and [Debian and Ubuntu](#deb_packages)
-4. [Mac OS X](#macports)  
+* [Compiling from source](#compile_from_source)  
+* [Windows installer](#windows_binaries)  
+* [Linux binary packages](#linux_packages): [Fedora, Centos and Scientific Linux](#rpm_packages) and [Debian and Ubuntu](#deb_packages)
+* [Mac OS X](#macports)  
 
 ### <a id="compile_from_source"></a>Compiling from source
 
