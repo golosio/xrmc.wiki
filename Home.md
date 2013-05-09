@@ -98,7 +98,7 @@ Ubuntu Quantal 12.10:
     deb [arch=amd64] http://lvserver.ugent.be/apt/ubuntu quantal stable  
     deb-src http://lvserver.ugent.be/apt/ubuntu quantal stable  
 
-Ubuntu Quantal 13.04:
+Ubuntu Raring 13.04:
 
     deb [arch=amd64] http://lvserver.ugent.be/apt/ubuntu raring stable  
     deb-src http://lvserver.ugent.be/apt/ubuntu raring stable  
