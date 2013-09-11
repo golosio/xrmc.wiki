@@ -1,0 +1,49 @@
+SOURCES = Home.md Installation-instructions.md User-guide.md
+OBJECTS = Home.tex Installation-instructions.tex User-guide.tex
+
+xmimsim-manual.pdf: $(SOURCES) $(OBJECTS)
+	@echo "Building documentation"	
+	xelatex xrmc-manual.tex
+	xelatex xrmc-manual.tex
+	xelatex xrmc-manual.tex
+
+	
+
+
+
+
+.md.tex:
+	gsed -e 's/\* \*\*\(.\{1,\}\)\*\*.\{0,\}//' \
+	    -e 's/## Table of contents//' \
+	    -e 's/\.\.\/wiki\/figures/figures/' \
+	    -e 's/^\(#\{2,4\}\) <a id="\(.\{1,\}\)"><\/a>\(.\{1,\}\)/\1 \3\nLABEL\2/' \
+	    -e 's/<sub>/BEGINSUB/g' \
+	    -e 's/<\/sub>/ENDSUB/g' \
+	    $< > $<.bkp
+	pandoc -f markdown_github -t latex -o $@.bkp $<.bkp
+	gsed -e 's/\\includegraphics\(.\{1,\}\)/\\begin{center}\\includegraphics[width=1.0\\textwidth]\1\\end{center}/' \
+	    -e 's/LABEL\(.\{1,\}\)/\\label{\1}/' \
+	    -e 's/BEGINSUB/$$_{/g' \
+	    -e 's/ENDSUB/}$$/g' \
+	    $@.bkp > $@.bkp2
+	gsed -e '/^\\label/s/\\_/_/g' $@.bkp2 > $@
+	rm -f $<.bkp $@.bkp $@.bkp2
+
+	
+
+.SUFFIXES: .md .tex
+
+
+clean:
+	rm -f $(OBJECTS) *.bkp
+	rm -f *.aux
+	rm -f *.log
+	rm -f *.toc
+	rm -f *.bbl
+	rm -f *.blg
+	rm -f *.bak
+	rm -f .*.swp
+	rm -f *.idx
+	rm -f *.ilg
+	rm -f *.ind
+	rm -f *.out
