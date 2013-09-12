@@ -75,12 +75,12 @@ The program offers the opportunity to resample the continuous component after it
 #### commands
 
 * PolarizedFlag _val_
-	- specifies is the beam is polarized;
-	- _val_ = 0: unpolarized beam;
-	- _val_ = 1: polarized beam;
+	+ specifies is the beam is polarized;
+	+ _val_ = 0: unpolarized beam;
+	+ _val_ = 1: polarized beam;
 * LoopFlag _val_
-	- energy extraction method:
-	- _val_ = 0: extract extract random energies on the whole spectrum;
-	- _val_ = 1: loop on all lines and sampling points;
+	+ energy extraction method:
+	+ _val_ = 0: extract extract random energies on the whole spectrum;
+	+ _val_ = 1: loop on all lines and sampling points;
 
 
