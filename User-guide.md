@@ -29,11 +29,11 @@ The typical setup for x-ray imaging/spectroscopy simulations include the followi
 
 * a source ( _source_ device);
 * a spectrum ( _spectrum_ device);
-* a detector (_detectorarray_ device);
-* a sample (_sample_ device);
-* a phase (material) composition array (_composition_ device);
-* a quadric array (_quadricarray_ device);
-* a three-dimensional object geometric description (_geom3d_ device).
+* a detector ( _detectorarray_ device);
+* a sample ( _sample_ device);
+* a phase (material) composition array ( _composition_ device);
+* a quadric array ( _quadricarray_ device);
+* a three-dimensional object geometric description ( _geom3d_ device).
 
 The associated input files are described in the following sections.
 The order of the “Load” commands is not relevant.
@@ -69,24 +69,18 @@ The program offers the opportunity to resample the continuous component after it
 
 #### spectrum device file header
 
-> Newdevice spectrum     ;Device type
->
-> name (string)	         ;Device name
+* Newdevice spectrum     ;Device type
+* name (string)	         ;Device name
 
 #### commands
 
-> PolarizedFlag _val_
->>	specifies is the beam is polarized;
->>
->>	_val_ = 0: unpolarized beam;
->>
->>	_val_ = 1: polarized beam;
->
-> LoopFlag _val_
->>	energy extraction method:
->>
->>	_val_ = 0: extract extract random energies on the whole spectrum;
->>
->>	_val_ = 1: loop on all lines and sampling points;
+* PolarizedFlag _val_
+	- specifies is the beam is polarized;
+	- _val_ = 0: unpolarized beam;
+	- _val_ = 1: polarized beam;
+* LoopFlag _val_
+	- energy extraction method:
+	- _val_ = 0: extract extract random energies on the whole spectrum;
+	- _val_ = 1: loop on all lines and sampling points;
 
 
