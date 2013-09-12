@@ -27,8 +27,8 @@ A device is created, and its parameters are loaded from a file, through the comm
 where _filename_ is the name of the device file.  
 The typical setup for x-ray imaging/spectroscopy simulations include the following devices:
 
-* a source (*source* device);
-* a spectrum (_spectrum_ device);
+* a source ( _source_ device);
+* a spectrum ( _spectrum_ device);
 * a detector (_detectorarray_ device);
 * a sample (_sample_ device);
 * a phase (material) composition array (_composition_ device);
@@ -70,18 +70,23 @@ The program offers the opportunity to resample the continuous component after it
 #### spectrum device file header
 
 > Newdevice spectrum     ;Device type
+>
 > name (string)	         ;Device name
 
 #### commands
 
 > PolarizedFlag _val_
 >>	specifies is the beam is polarized;
+>>
 >>	_val_ = 0: unpolarized beam;
+>>
 >>	_val_ = 1: polarized beam;
 >
 > LoopFlag _val_
 >>	energy extraction method:
+>>
 >>	_val_ = 0: extract extract random energies on the whole spectrum;
+>>
 >>	_val_ = 1: loop on all lines and sampling points;
 
 
