@@ -70,7 +70,7 @@ The program offers the opportunity to resample the continuous component after it
 #### spectrum device file header
 
 * Newdevice spectrum     ;Device type
-* name (string)	         ;Device name
+* name ( _string_ )      ;Device name
 
 #### commands
 
@@ -82,5 +82,57 @@ The program offers the opportunity to resample the continuous component after it
 	+ energy extraction method:
 	+ _val_ = 0: extract extract random energies on the whole spectrum;
 	+ _val_ = 1: loop on all lines and sampling points;
+* ContinuousPhotonNum _val_
+	+ _val_ (integer): multiplicity of events for each interval in spectrum;
+* LinePhotonNum _val_
+	+ _val_ (integer): multiplicity of events for each line in spectrum;
+* RandomEneFlag _val_
+	+ enable/disable random energy in each interval of the continuous spectrum;
+	+ _val_ = 0: random energy disabled;
+	+ _val_ = 1: random energy enabled (recommended);
+* Lines
+	+ specifies the discrete energy lines of the spectrum;
+	+ energies and &sigma; are expressed in keV:
+* N<sub>l</sub> (integer): Number of lines in the spectrum
+* E<sub>1</sub> &sigma;<sub>1</sub> I<sub>1</sub> (real values): energy, width (rms) and intensity of the 1st line
+...
+* E<sub>Nl</sub> &sigma;<sub>Nl</sub> I<sub>Nl</sub> (real values): energy, width (rms) and intensity of the N-th line
+	+ for polarized beams, or
+* E<sub>1</sub> &sigma;<sub>1</sub> I<sub>x1</sub> I<sub>y1</sub> (real values): energy, width (rms) and intensities of the two polarization components of the 1st line
+...
+* E<sub>Nl</sub> &sigma;<sub>Nl</sub> I<sub>xNl</sub> I<sub>yNl</sub> (real values): energy, width (rms) and intensities of the two polarization components of the N-th line
+*ContinuousSpectrumFile
+	+ continuous component of the spectrum;
+* N<sub>l</sub> (integer): Number sampling points in the continuous spectrum
+* _filename_: name of the file containing the continuous spectrum;
+	+ in the case of unpolarized beam, the file has the following format:
+* E<sub>1</sub> I<sub>1</sub> (real values): energy and intensity of the 1st sampling point
+...
+* E<sub>Nl</sub> I<sub>Nl</sub> (real values): energy and intensity of the N-th sampling point
+	+ while for polarized beam it has the following format:
+* E<sub>1</sub> I<sub>x1</sub> I<sub>y1</sub> (real values): energy and intensities of the two polarization components of the 1st sampling point
+...
+* E<sub>Nl</sub> I<sub>xNl</sub> I<sub>yNl</sub> (real values): energy and intensities of the two polarization components of the N-th sampling point
+* ContinuousSpectrum
+	+ same as ContinuousSpectrumFile, but the spectrum is loaded inline rather than from an external file. Clearly, the _filename_ parameter is not used in this case
+*Resample _val_
+	+ _val_ = 0: do not resample continuous spectrum;
+	+ _val_ = 1: resample continuous component of the spectrum;
+	+ If _val_ = 1, the following arguments must also be provided:
+* N<sub>R</sub> (integer): number of resampling points;
+* E<sub>min</sub> (real): minimum resampling energy (keV);
+* E<sub>max</sub> (real): maximum resampling energy (keV);
+* End
+	+ End of file.
+
+The total number of generated events is given by the product of the multiplicities in the spectrum, in the interactions with the sample and in the detector pixels.
 
 
+### <a id="source_file"></a>The source file
+
+The current version of the code assumes that the x-ray beam is produced by a point source or by an extended source with a three-dimensional Gaussian distribution. A local coordinate system is associated to the source, specified by the vector position of the origin rs and by the orthonormal unit vectors *i<sub>s</sub>*, *j<sub>s</sub>* and *k<sub>s</sub>* (see Fig. 1), which are the directions of the local x, y, and z axis, respectively. The local z axis represents the main source direction, while the local x and y axes are used to define the beam polarization and angular aperture. Let &theta;<sub>s</sub> and &phi<sub>s</sub> be the polar and azimuthal angle, respectively, relative to the source coordinate system. The user can specify the angular apertures &theta;<sub>x</sub> and &theta;<sub>y</sub> in the x and in the y direction, respectively. In general, the angular aperture of the source is elliptical and it is defined by the inequality:
+	
+![equation](http://latex.codecogs.com/svg.latex?\theta^2\leq\theta_x^2\cos^2\phi_s+\theta_y^2\sin^2\phi_s)
+
+The source intensity distribution is assumed to be uniform within the solid angle limited by
+this angular aperture.
