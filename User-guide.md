@@ -27,7 +27,7 @@ A device is created, and its parameters are loaded from a file, through the comm
 where _filename_ is the name of the device file.  
 The typical setup for x-ray imaging/spectroscopy simulations include the following devices:
 
-* a source (_source_ device);
+* a source (*source* device);
 * a spectrum (_spectrum_ device);
 * a detector (_detectorarray_ device);
 * a sample (_sample_ device);
@@ -46,7 +46,7 @@ Finally, the result of the simulation is saved by the command
 
 where _devicename_ has the same meaning as described for the previous command, _dataname_ is a name associated to the data that should be saved, and _filename_ is the name of the file used to save the results. The allowed entries for _dataname_ depend on the device; for the _detectorarray_ device  the only allowed entry is _Image_.
 
-### <a id="spectrum_file"><a>The spectrum file
+### <a id="spectrum_file"></a>The spectrum file
 
 The source spectrum is modeled as the sum of two components: a set of discrete lines and a continuous component. The radiation can be unpolarized, partially polarized or totally polarized. The lines can have a Gaussian or a Dirac &delta; distribution (the latter one being simply a particular case of Gaussian distribution with &sigma; = 0).  Each line is specified by its mean energy E<sub>l</sub>, by its intensity I<sub>l</sub> and by &sigma;<sub>l</sub>.
 
