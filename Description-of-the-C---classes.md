@@ -1,0 +1,1 @@
+In this section we will cover all of the C++ classes that are defined in XRMC, and that can be extended by the users in order to create custom devices.
