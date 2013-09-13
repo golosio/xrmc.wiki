@@ -241,7 +241,7 @@ The energy response of the detector can eventually be taken into account by usin
 * Rotate _val1_ _val2_ _val3_ _val4_ _val5_ _val6_ _val7_
 	+ rotation of the detector around the axis passing through **x<sub>0</sub>** and with direction **u**:
 	+ _val1_ _val2_ _val3_(real values): x<sub>0</sub>, y<sub>0</sub>, z<sub>0</sub>;
-	+ _val4__val5__val6_(real values): u<sub>x</sub>, u<sub>y</sub>, u<sub>z</sub>;
+	+ _val4_ _val5_ _val6_(real values): u<sub>x</sub>, u<sub>y</sub>, u<sub>z</sub>;
 	+ _val7_ (real) rotation angle θ (degrees);
 * PixelType _val_
 	+ Pixel content type:
@@ -432,3 +432,5 @@ If the _HeaderFlag_ is set to 1 in the detector file, then the bin contents are 
 * N. of energy bins (C int format, 32 bit integer)
 * Minimum bin energy (C double format, 64 bit real)
 * Maximum bin energy (C double format, 64 bit real)
+
+

@@ -1,5 +1,5 @@
-SOURCES = Home.md Installation-instructions.md User-guide.md
-OBJECTS = Home.tex Installation-instructions.tex User-guide.tex
+SOURCES = Home.md Installation-instructions.md User-guide.md Advanced-usage.md
+OBJECTS = Home.tex Installation-instructions.tex User-guide.tex Advanced-usage.tex
 
 xmimsim-manual.pdf: $(SOURCES) $(OBJECTS)
 	@echo "Building documentation"	
@@ -21,6 +21,7 @@ xmimsim-manual.pdf: $(SOURCES) $(OBJECTS)
 	    -e 's/<\/sub>/ENDSUB/g' \
 	    -e 's/<sup>/BEGINSUP/g' \
 	    -e 's/<\/sup>/ENDSUP/g' \
+	    -e 's/](\.\.\/wiki.\{1,\}#/](#/g' \
 	    $< > $<.bkp
 	pandoc -f markdown_github -t latex -o $@.bkp $<.bkp
 	gsed -e 's/\\includegraphics\(.\{1,\}\)/\\begin{center}\\includegraphics[width=1.0\\textwidth]\1\\end{center}/' \
