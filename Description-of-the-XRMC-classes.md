@@ -11,7 +11,7 @@ Many of the calculations made by the program involve operations on three-dimensi
 
 ![equation](http://latex.codecogs.com/svg.latex?%5Cmathbf%7Br%7D=%5Cmathbf%7Br_0%7D+%5Cmathbf%7Bu_i%7D%5Ccdot%20x%20+%20%5Cmathbf%7Bu_j%7D%5Ccdot%20y%20+%20%5Cmathbf%7Bu_k%7D%5Ccdot%20z)
 
-with **r** the the position vector of a point relative to the absolute coordinate system, **r<sub>0</sub>** the position vector of the local coordinate system origin, **u<sub>i</sub>** , **u<sub>j</sub> and **u<sub>k</sub> the direction vectors of the local coordinate system axis and _x_, _y_ and _z_ the coordinates of the point relative to the local coordinate system. This operation can be expressed using the _vect3_ class as:
+with **r** the the position vector of a point relative to the absolute coordinate system, **r<sub>0</sub>** the position vector of the local coordinate system origin, **u<sub>i</sub>** , **u<sub>j</sub>** and **u<sub>k</sub>** the direction vectors of the local coordinate system axis and _x_, _y_ and _z_ the coordinates of the point relative to the local coordinate system. This operation can be expressed using the _vect3_ class as:
 
 ![equation](http://latex.codecogs.com/svg.latex?r=r_0+u_i%5Ccdot%20x%20+%20u_j%5Ccdot%20y%20+%20u_k%5Ccdot%20z)
 
