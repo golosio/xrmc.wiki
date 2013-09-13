@@ -1,6 +1,14 @@
 * **[Getting started](#getting_started)**
 * **[Using the program](#using_the_program)**
-
+	* **[The main input file](#main_input file)**
+	* **[The spectrum file](#spectrum_file)**
+	* **[The source file](#source_file)**
+	* **[The detector file](#detector_file)**
+	* **[The composition file](#composition_file)**
+	* **[The quadric array file](#quadricarray_file)**
+	* **[The three-dimensional object geometry description file](#geom3d_file)**
+	* **[The sample file](#sample_file)**
+	* **[The output file](#output_file)**
 
 
 
@@ -11,7 +19,7 @@ This section contains some basic recommendations for new XRMC users.
 
 * It can be useful to start working with existing examples, which are described in section 6. You should select the example that is the closest to the experimental conditions that you want to simulate. First, run the example as is and analyze the obtained results. Next, modify the example in order to replicate the desired simulation conditions. It is better that you modify one device file at a time, so that in case something does not work as expected, it should not be too hard to track down the origin of the problem.
 * The current version of XRMC does not include tools to visualize the experimental setup. However, you can use the program itself to visualize radiographic projections of the sample. Even if you want to run a simulation with a single element detector (for instance if you are simulating a spectroscopy measurement) it can be useful to define also a second source and an array detector, such as those used in the imaging examples, loaded by a second input file, used only for visualization purpose. This way you can verify the sample geometry.
-* If the sample geometry does not look as expected, try to visualize only one three-dimensional object at a time. You can do this easily by commenting all the lines corresponding to the other objects in the _geom3d_ file, as described in the [section the three-dimensional object geometric description file](#geom3d_file).
+* If the sample geometry does not look as expected, try to visualize only one three-dimensional object at a time. You can do this easily by commenting all the lines corresponding to the other objects in the _geom3d_ file, as described in the [section the three-dimensional object geometry description file](#geom3d_file).
 * When defining the geometric description of the sample, pay particular attention to XRMCs limitations in defining three-dimensional objects, as outlined in a [later section](#geom3d_file).
 
 ## <a id="using_the_program"></a>Using the program
@@ -22,27 +30,30 @@ Before running XRMC, you must prepare the input files that describe the experime
 
 The main input file specifies the commands for loading all device files, the command for running the simulation and the command for saving the output in a file. 
 A device is created, and its parameters are loaded from a file, through the command:
-> Load _filename_
+
+* Load _filename_
 
 where _filename_ is the name of the device file.  
 The typical setup for x-ray imaging/spectroscopy simulations include the following devices:
 
-* a source ( _source_ device);
-* a spectrum ( _spectrum_ device);
-* a detector ( _detectorarray_ device);
-* a sample ( _sample_ device);
-* a phase (material) composition array ( _composition_ device);
-* a quadric array ( _quadricarray_ device);
-* a three-dimensional object geometric description ( _geom3d_ device).
+1. a source ( _source_ device);
+2. a spectrum ( _spectrum_ device);
+3. a detector ( _detectorarray_ device);
+4. a sample ( _sample_ device);
+5. a phase (material) composition array ( _composition_ device);
+6. a quadric array ( _quadricarray_ device);
+7. a three-dimensional object geometry description ( _geom3d_ device).
 
 The associated input files are described in the following sections.
 The order of the “Load” commands is not relevant.
 After such commands, the simulation can be started by the command
-> Run _devicename_
+
+* Run _devicename_
 
 where _devicename_ corresponds to the name of the device that controls the acquisition of the simulation results, i.e. in x-ray imaging/spectroscopy simulations the name of the _detectorarray_ device, as specified in the header of the corresponding file.
 Finally, the result of the simulation is saved by the command
-> Save _devicename_ _dataname_ _filename_
+
+* Save _devicename_ _dataname_ _filename_
 
 where _devicename_ has the same meaning as described for the previous command, _dataname_ is a name associated to the data that should be saved, and _filename_ is the name of the file used to save the results. The allowed entries for _dataname_ depend on the device; for the _detectorarray_ device  the only allowed entry is _Image_.
 
@@ -101,7 +112,7 @@ The program offers the opportunity to resample the continuous component after it
 * E<sub>1</sub> &sigma;<sub>1</sub> I<sub>x1</sub> I<sub>y1</sub> (real values): energy, width (rms) and intensities of the two polarization components of the 1st line
 * ...
 * E<sub>Nl</sub> &sigma;<sub>Nl</sub> I<sub>xNl</sub> I<sub>yNl</sub> (real values): energy, width (rms) and intensities of the two polarization components of the N-th line
-*ContinuousSpectrumFile
+* ContinuousSpectrumFile
 	+ continuous component of the spectrum;
 * N<sub>l</sub> (integer): Number sampling points in the continuous spectrum
 * _filename_: name of the file containing the continuous spectrum;
@@ -133,6 +144,7 @@ The total number of generated events is given by the product of the multipliciti
 The current version of the code assumes that the x-ray beam is produced by a point source or by an extended source with a three-dimensional Gaussian distribution. A local coordinate system is associated to the source, specified by the vector position of the origin rs and by the orthonormal unit vectors **i<sub>s</sub>**, **j<sub>s</sub>** and **k<sub>s</sub>** (see Fig. 1), which are the directions of the local x, y, and z axis, respectively. The local z axis represents the main source direction, while the local x and y axes are used to define the beam polarization and angular aperture. Let &theta;<sub>s</sub> and &phi;<sub>s</sub> be the polar and azimuthal angle, respectively, relative to the source coordinate system. The user can specify the angular apertures &theta;<sub>x</sub> and &theta;<sub>y</sub> in the x and in the y direction, respectively. In general, the angular aperture of the source is elliptical and it is defined by the inequality:
 	
 ![equation](http://latex.codecogs.com/svg.latex?%5Ctheta%5E2%5Cleq%5Ctheta_x%5E2%5Ccos%5E2%5Cphi_s%2B%5Ctheta_y%5E2%5Csin%5E2%5Cphi_s)
+
 The source intensity distribution is assumed to be uniform within the solid angle limited by this angular aperture.
 
 #### source device file header
@@ -323,7 +335,7 @@ We will call those two regions space _outside_ the quadric (or _external_ space)
 * End
 	+ End of file.
 
-### <a id="geom3d_file"></a>The three-dimensional object geometric description file
+### <a id="geom3d_file"></a>The three-dimensional object geometry description file
 
 A solid _object_ is defined as a solid shape delimited by a set of quadric surfaces that separates the space inside from the space outside it. The quadrics delimiting an object must be properly oriented, in such a way that their normal vectors are directed outward with respect to the object itself.
 
