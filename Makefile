@@ -19,13 +19,18 @@ xmimsim-manual.pdf: $(SOURCES) $(OBJECTS)
 	    -e 's/^\(#\{2,4\}\) <a id="\(.\{1,\}\)"><\/a>\(.\{1,\}\)/\1 \3\nLABEL\2/' \
 	    -e 's/<sub>/BEGINSUB/g' \
 	    -e 's/<\/sub>/ENDSUB/g' \
+	    -e 's/<sup>/BEGINSUP/g' \
+	    -e 's/<\/sup>/ENDSUP/g' \
 	    $< > $<.bkp
 	pandoc -f markdown_github -t latex -o $@.bkp $<.bkp
 	gsed -e 's/\\includegraphics\(.\{1,\}\)/\\begin{center}\\includegraphics[width=1.0\\textwidth]\1\\end{center}/' \
 	    -e 's/LABEL\(.\{1,\}\)/\\label{\1}/' \
 	    -e 's/BEGINSUB/$$_{/g' \
 	    -e 's/ENDSUB/}$$/g' \
+	    -e 's/BEGINSUP/$$^{/g' \
+	    -e 's/ENDSUP/}$$/g' \
 	    $@.bkp > $@.bkp2
+	perl equation.pl $@.bkp2
 	gsed -e '/^\\label/s/\\_/_/g' $@.bkp2 > $@
 	rm -f $<.bkp $@.bkp $@.bkp2
 

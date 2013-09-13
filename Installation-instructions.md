@@ -114,5 +114,5 @@ The XMI-MSIM plug-in can be installed by executing
 
 ### <a id="macports"></a>Mac OS X
 
-A request has been submitted to [Macports](www.macports.org) for inclusion of XRMC into their repository. Installation instructions will be given when the package has been accepted. Until then, please compile XRMC from source according to the instructions in 
+A request has been submitted to [Macports](www.macports.org) for inclusion of XRMC into their repository. Installation instructions will be given when the package has been accepted. Until then, please [compile XRMC from source](#compile_from_source).
 
