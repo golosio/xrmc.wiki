@@ -221,7 +221,7 @@ where Z<sub>12</sub> is the object detector distance and &lambda; is the radiati
 	+ additional rows and columns at the top, bottom, left and right sides of the detector, used for interpolation (NIB<sub>x</sub> &times; NIB<sub>y</sub>);
 	+ val1, val2 (integer values): number of additional columns (NIB<sub>x</sub>) at the left and right sides, and additional rows (NIB<sub>y</sub>) at the top and bottom of the detector; those additional pixels are not included in the simulation, but they are used to interpolate the complex values of the transmission function from the border of the simulated image to the flat field values, to avoid discontinuities at the border in the simulated phase contrast image. If you are not sure of which values you should use, simply do not use this command, so that the default values will be used. 
 
-## <a id="edxrf_response_xmi_msim"></a>The XMI-MSIM plug-in
+## <a id="xrmc_xmi_msim"></a>The XMI-MSIM plug-in
 
 A plug-in was developed that allows xrmc to exploit some of the capabilities of the [XMI-MSIM](https://github/tschoonj/xmimsim/wiki) package. This requires however, that when compiling XRMC, a full installation of XMI-MSIM is already present on the system. In order to obtain XMI-MSIM, the user is referred to XMI-MSIMs [Download and installation instructions](https://github.com/tschoonj/xmimsim/wiki/Installation-instructions).
 
