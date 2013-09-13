@@ -227,7 +227,7 @@ A plug-in was developed that allows xrmc to exploit some of the capabilities of 
 
 For users interested in writing plug-ins for XRMC, it is highly recommended to have a look at the source code of the XRMC-XMI-MSIM plug-in for inspiration.
 
-### <a id="edxrf_response_xmi_msim">Energy dispersive x-ray fluorescence detector response function
+### <a id="edxrf_response_xmi_msim"></a>Energy dispersive x-ray fluorescence detector response function
 
 XMI-MSIM contains a number of routines that allow one to generate a detector response function for energy-dispersive x-ray fluorescence (ED-XRF) detectors. This is includes support for the Gaussian detector broadening, escape peaks (fluorescence and Compton) as well as peak pile-up (sum peaks).
 
@@ -258,7 +258,7 @@ Invoking this detector response function is done in XRMC through defining a _det
 * Noise _val_
 	+ _val_ (real value): the result of random fluctuations in thermally generated leakage currents within the detector itself and in the early stages of the amplifier components. Contributes to the Gaussian broadening (keV);
 
-### <a id="ebel_model_tube">Generic x-ray tube emission spectrum: Ebel model
+### <a id="ebel_model_tube"></a>Generic x-ray tube emission spectrum: Ebel model
 
 The _spectrum\_ebel_ device offered by the XMI-MSIM plug-in allows the user to generate x-ray tube emission spectra based on a number of parameters. The model that is implemented in XMI-MSIM is based on the work of Prof. Horst Ebel. More information can be found in his [1999](http://dx.doi.org/10.1002%2F%28SICI%291097-4539%28199907%2F08%2928%3A4%3C255%3A%3AAID-XRS347%3E3.0.CO%3B2-Y) and [2003](http://dx.doi.org/10.1002/xrs.610) papers.
 
