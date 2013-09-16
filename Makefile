@@ -1,5 +1,5 @@
-SOURCES = Home.md Installation-instructions.md User-guide.md Advanced-usage.md Description-of-the-XRMC-classes.md
-OBJECTS = Home.tex Installation-instructions.tex User-guide.tex Advanced-usage.tex Description-of-the-XRMC-classes.tex
+SOURCES = Home.md Installation-instructions.md User-guide.md Advanced-usage.md Description-of-the-XRMC-classes.md References-and-additional-resources.md Examples.md
+OBJECTS = Home.tex Installation-instructions.tex User-guide.tex Advanced-usage.tex Description-of-the-XRMC-classes.tex References-and-additional-resources.tex Examples.tex
 
 #OPTIONS = --no-pdf
 
