@@ -86,7 +86,7 @@ The output image is shown in the following figure. Image size: 400 &times; 400.
 
 The sample simulated here is a cylinder, as was already discussed in a previous section. The program _beamscreen_image.c_ produces the file with the intensity and energy distribution on an ideal screen placed at 115 cm distance from the source and divided in 100 &times; 100 pixels. The intensity on this ideal screen is distributed according to a two-dimensional Gaussian function, with &sigma;<sub>x</sub> = 4 cm and &sigma;<sub>y</sub> = 2 cm. The energy spectrum depends on the radial distance r from the screen center, and it is a gaussian function with &sigma; = 4 keV and centered in
 
-![equation](http://latex.codecogs.com/svg.latex?E_c%20=%20E_%7Bc0%7D+(E_%7Bc1%7D-E_%7Bc0%7D)%5Ctimes%5Cfrac%7Br%7D%7BL%7D)
+![equation](http://latex.codecogs.com/svg.latex?E_c+%3D+E_%7Bc0%7D%2B%28E_%7Bc1%7D-E_%7Bc0%7D%29%5Ctimes%5Cfrac%7Br%7D%7BL%7D)
 
 where E<sub>c0</sub> = 50 keV, E<sub>c1</sub>=100 keV and L is the half-side of the screen. A README file in the same directory explains how to compile and run the program _beamscreen_image.c_.
 
