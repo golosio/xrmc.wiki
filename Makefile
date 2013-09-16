@@ -1,11 +1,13 @@
 SOURCES = Home.md Installation-instructions.md User-guide.md Advanced-usage.md Description-of-the-XRMC-classes.md
 OBJECTS = Home.tex Installation-instructions.tex User-guide.tex Advanced-usage.tex Description-of-the-XRMC-classes.tex
 
+#OPTIONS = --no-pdf
+
 xmimsim-manual.pdf: $(SOURCES) $(OBJECTS)
 	@echo "Building documentation"	
-	xelatex xrmc-manual.tex
-	xelatex xrmc-manual.tex
-	xelatex xrmc-manual.tex
+	xelatex $(OPTIONS) xrmc-manual.tex
+	xelatex $(OPTIONS) xrmc-manual.tex
+	xelatex $(OPTIONS) xrmc-manual.tex
 
 	
 
@@ -23,13 +25,15 @@ xmimsim-manual.pdf: $(SOURCES) $(OBJECTS)
 	    -e 's/<\/sup>/ENDSUP/g' \
 	    -e 's/](\.\.\/wiki.\{1,\}#/](#/g' \
 	    $< > $<.bkp
-	pandoc -f markdown_github -t latex -o $@.bkp $<.bkp
+	perl captions.pl $<.bkp
+	pandoc --no-wrap -f markdown_github -t latex -o $@.bkp $<.bkp
 	gsed -e 's/\\includegraphics\(.\{1,\}\)/\\begin{center}\\includegraphics[width=1.0\\textwidth]\1\\end{center}/' \
 	    -e 's/LABEL\(.\{1,\}\)/\\label{\1}/' \
 	    -e 's/BEGINSUB/$$_{/g' \
 	    -e 's/ENDSUB/}$$/g' \
 	    -e 's/BEGINSUP/$$^{/g' \
 	    -e 's/ENDSUP/}$$/g' \
+	    -e 's/^BEGCAP\(.\{1,\}\)ENDCAPFILE\(.\{1,\}\)ENDFILE/\\begin{figure}[htb]\\begin{center}\\includegraphics[width=1.0\\textwidth]{\2}\\caption{\1}\\end{center}\\end{figure}/' \
 	    $@.bkp > $@.bkp2
 	perl equation.pl $@.bkp2
 	gsed -e '/^\\label/s/\\_/_/g' $@.bkp2 > $@

@@ -13,4 +13,5 @@ As is true for all non-trivial software, XRMC is not free of bugs. We try and fi
 * **[User guide](wiki/User-guide)**
 * **[Advanced usage](wiki/Advanced-usage)**
 * **[Description of the C++ classes](wiki/Description-of-the-XRMC-classes)**
+* **[Examples](wiki/Examples)**
 * **[References and additional resources](wiki/References-and-additional-resources)**
