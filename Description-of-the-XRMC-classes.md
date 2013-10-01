@@ -104,8 +104,8 @@ The classes derived from the bodydevice class are the _basesource_ and _detector
 The methods of the basesource class are:
 
 * the _ModeNum_ method, used to specify the number of modes the device can work as. With regard to the _sample_ derived class, it refers to the number of scattering orders used in the simulation;
-* the _Out_Photon_ method, used to send a photon to the output device;
-* the Out_Photon_x1 method, used to generate an event with a photon forced to be directed toward the position x1, specified by the output device;
+* the _Out\_Photon_ method, used to send a photon to the output device;
+* the Out\_Photon_x1_ method, used to generate an event with a photon forced to be directed toward the position x1, specified by the output device;
 
 On the other hand, the concrete classes that are directly derived from the abstract device class are the _composition_, _spectrum_, and _geom3d_ classes.
 Each device can be connected to one or more input devices. The following figure shows schematically how the concrete devices used in a standard setup are interconnected. The classes of those devices are described in the following sections.
@@ -201,6 +201,7 @@ The main member variables of the phase class are:
 * double LastMu: linear absorption coefficient calculated at the current energy.
 
 The main member functions are:
+
 * int Mu(double E): evaluates the absorption coefficient at energy E;
 * int AtomType(int *Z, double *mu_atom): extract the atomic species with which the interaction will occur;
 
@@ -300,7 +301,7 @@ When a photon leaves the source or when it was produced by a scattering or fluor
 
 The main member variables of the path class are:
 
-*int Nsteps: number of intersections of a trajectory with all the quadrics in the sample;
+* int Nsteps: number of intersections of a trajectory with all the quadrics in the sample;
 * double *t: array of the intersections (distances from the starting coordinate);
 * double *Step: step lengths between consecutive intersections S<sub>i</sub>;
 * int *iPh0: array of the entrance phase indexes;

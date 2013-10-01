@@ -39,11 +39,11 @@ The intensityscreen device represents the beam intensity distribution on an idea
 #### Commands
 
 * NPixels _val1_ _val2_
-	+ pixel number (N<sup>x</sup> &times; N<sub>y</sub>);
-	+ _val1_ _val2_ (integer values): number of columns (N<sup>x</sup>) and rows (N<sup>y</sup>);
+	+ pixel number (N<sub>x</sub> &times; N<sub>y</sub>);
+	+ _val1_ _val2_ (integer values): number of columns (N<sub>x</sub>) and rows (N<sub>y</sub>);
 * PixelSize _val1_ _val2_
-	+ pixel size (L<sup>x</sup> &times; L<sub>y</sup> , cm);
-	+ _val1_ _val2_ (real values): rectangle sides (L<sup>x</sup> , L<sup>y</sup>);
+	+ pixel size (L<sub>x</sub> &times; L<sub>y</sub> , cm);
+	+ _val1_ _val2_ (real values): rectangle sides (L<sub>x</sub> , L<sub>y</sub>);
 * X _val1_ _val2_ _val3_
 	+ _val1_ _val2_ _val3_ (real values) screen geometric center coordinates x, y, z;
 * uk _val1_ _val2_ _val3_
@@ -90,11 +90,11 @@ The beamscreen device represents the direction-dependent beam intensity and ener
 #### Commands
 
 * NPixels _val1_ _val2_
-	+ pixel number (N<sup>x</sup> &times; N<sub>y</sub>);
-	+ _val1_ _val2_ (integer values): number of columns (N<sup>x</sup>) and rows (N<sup>y</sup>);
+	+ pixel number (N<sub>x</sub> &times; N<sub>y</sub>);
+	+ _val1_ _val2_ (integer values): number of columns (N<sub>x</sub>) and rows (N<sub>y</sub>);
 * PixelSize _val1_ _val2_
-	+ pixel size (L<sup>x</sup> &times; L<sub>y</sup> , cm);
-	+ _val1_ _val2_ (real values): rectangle sides (L<sup>x</sup> , L<sup>y</sup>);
+	+ pixel size (L<sub>x</sub> &times; L<sub>y</sub> , cm);
+	+ _val1_ _val2_ (real values): rectangle sides (L<sub>x</sub> , L<sub>y</sub>);
 * X _val1_ _val2_ _val3_
 	+ _val1_ _val2_ _val3_ (real values) screen geometric center coordinates x, y, z;
 * uk _val1_ _val2_ _val3_
@@ -158,13 +158,13 @@ The x/y projections of the detector PSF and of the source size are modeled by th
 	+ h<sub>N</sub> x<sub>N</sub> &sigma;<sub>N</sub>: height, mean and standard deviation of the _N_-th Gaussian function;
 * GaussPSFxBinFile _N_ _filename_
 	+ Energy dependent Gaussian model of detector PSF (x component): superposition of _N_ Gaussian functions (_N_ = 0 : disabled);
-	+ _filename_ (string): name of the input file holding Gaussian function parameters; input file format (ascii): 3_N_ columns with height, mean and sigma of the _N_ Gaussian functions for each energy bin:
+	+ _filename_ (string): name of the input file holding Gaussian function parameters; input file format (ascii): 3 _N_ columns with height, mean and sigma of the _N_ Gaussian functions for each energy bin:
 	+ h<sub>1</sub> x<sub>1</sub> &sigma;<sub>1</sub> h<sub>2</sub> x<sub>2</sub> &sigma;<sub>2</sub> ... h<sub>N</sub> x<sub>N</sub> &sigma;<sub>N</sub>: first energy bin
 	+ ...
 	+ h<sub>1</sub> x<sub>1</sub> &sigma;<sub>1</sub> h<sub>2</sub> x<sub>2</sub> &sigma;<sub>2</sub> ... h<sub>N</sub> x<sub>N</sub> &sigma;<sub>N</sub>: last energy bin
 * GaussPSFyBinFile _N_ _filename_
 	+ Energy dependent Gaussian model of detector PSF (y component): superposition of _N_ Gaussian functions (_N_ = 0 : disabled);
-	+ _filename_ (string): name of the input file holding Gaussian function parameters; input file format (ascii): 3_N_ columns with height, mean and sigma of the _N_ Gaussian functions for each energy bin:
+	+ _filename_ (string): name of the input file holding Gaussian function parameters; input file format (ascii): 3 _N_ columns with height, mean and sigma of the _N_ Gaussian functions for each energy bin:
 	+ h<sub>1</sub> x<sub>1</sub> &sigma;<sub>1</sub> h<sub>2</sub> x<sub>2</sub> &sigma;<sub>2</sub> ... h<sub>N</sub> x<sub>N</sub> &sigma;<sub>N</sub>: first energy bin
 	+ ...
 	+ h<sub>1</sub> x<sub>1</sub> &sigma;<sub>1</sub> h<sub>2</sub> x<sub>2</sub> &sigma;<sub>2</sub> ... h<sub>N</sub> x<sub>N</sub> &sigma;<sub>N</sub>: last energy bin
@@ -180,13 +180,13 @@ The x/y projections of the detector PSF and of the source size are modeled by th
 	+ h<sub>N</sub> x<sub>N</sub> &sigma;<sub>N</sub>: height, mean and standard deviation of the _N_-th Gaussian function;
 * GaussSourceXBinFile _N_ _filename_
 	+ Energy dependent Gaussian model of source x size: superposition of _N_ Gaussian functions (_N_ = 0 : disabled);
-	+ _filename_ (string): name of the input file holding Gaussian function parameters; input file format (ascii): 3_N_ columns with height, mean and sigma of the _N_ Gaussian functions for each energy bin:
+	+ _filename_ (string): name of the input file holding Gaussian function parameters; input file format (ascii): 3 _N_ columns with height, mean and sigma of the _N_ Gaussian functions for each energy bin:
 	+ h<sub>1</sub> x<sub>1</sub> &sigma;<sub>1</sub> h<sub>2</sub> x<sub>2</sub> &sigma;<sub>2</sub> ... h<sub>N</sub> x<sub>N</sub> &sigma;<sub>N</sub>: first energy bin
 	+ ...
 	+ h<sub>1</sub> x<sub>1</sub> &sigma;<sub>1</sub> h<sub>2</sub> x<sub>2</sub> &sigma;<sub>2</sub> ... h<sub>N</sub> x<sub>N</sub> &sigma;<sub>N</sub>: last energy bin
 * GaussSourceYBinFile _N_ _filename_
 	+ Energy dependent Gaussian model of source y size: superposition of _N_ Gaussian functions (_N_ = 0 : disabled);
-	+ _filename_ (string): name of the input file holding Gaussian function parameters; input file format (ascii): 3_N_ columns with height, mean and sigma of the _N_ Gaussian functions for each energy bin:
+	+ _filename_ (string): name of the input file holding Gaussian function parameters; input file format (ascii): 3 _N_ columns with height, mean and sigma of the _N_ Gaussian functions for each energy bin:
 	+ h<sub>1</sub> x<sub>1</sub> &sigma;<sub>1</sub> h<sub>2</sub> x<sub>2</sub> &sigma;<sub>2</sub> ... h<sub>N</sub> x<sub>N</sub> &sigma;<sub>N</sub>: first energy bin
 	+ ...
 	+ h<sub>1</sub> x<sub>1</sub> &sigma;<sub>1</sub> h<sub>2</sub> x<sub>2</sub> &sigma;<sub>2</sub> ... h<sub>N</sub> x<sub>N</sub> &sigma;<sub>N</sub>: last energy bin
