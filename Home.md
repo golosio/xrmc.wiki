@@ -6,6 +6,8 @@ The source code and the binary packages come with several examples and a detaile
 
 XRMC is released under the terms of the [GPLv3](http://www.gnu.org/copyleft/gpl.html)
 
+The software package is being developed at the University of Sassari by Bruno Golosio, Tom Schoonjans, Antonio Brunetti, Giovanni Luca Masala and Piernicola Oliva
+
 ## Installation instructions
 
 * [Compiling from source](#compile_from_source)  
