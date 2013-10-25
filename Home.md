@@ -6,6 +6,7 @@ Unfortunately we cannot provide any other support apart from the information con
 
 As is true for all non-trivial software, XRMC is not free of bugs. We try and fix bugs in every released version. In order to do this, we would like to ask all users to send us their bugreports, which should consist of the input-files that provoke the bug. Send reports to golosio@uniss.it.
 
+The software package is being developed at the University of Sassari by Bruno Golosio, Tom Schoonjans, Antonio Brunetti, Giovanni Luca Masala and Piernicola Oliva
 
 ## Table of contents
 
