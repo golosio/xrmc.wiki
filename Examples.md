@@ -86,9 +86,9 @@ The output image is shown in the following figure. Image size: 400 &times; 400.
 
 The sample simulated here is a cylinder, as was already discussed in a previous section. The program _beamscreen_image.c_ produces the file with the intensity and energy distribution on an ideal screen placed at 115 cm distance from the source and divided in 100 &times; 100 pixels. The intensity on this ideal screen is distributed according to a two-dimensional Gaussian function, with &sigma;<sub>x</sub> = 4 cm and &sigma;<sub>y</sub> = 2 cm. The energy spectrum depends on the radial distance r from the screen center, and it is a gaussian function with &sigma; = 4 keV and centered in
 
-![equation](http://latex.codecogs.com/svg.latex?E_c+%3D+E_%7Bc0%7D%2B%28E_%7Bc1%7D-E_%7Bc0%7D%29%5Ctimes%5Cfrac%7Br%7D%7BL%7D)
+![equation](http://latex.codecogs.com/svg.latex?E_c%3DE_%7Bc0%7D%2B%28E_%7Bc1%7D-E_%7Bc0%7D%29%5Ctimes%5Cfrac%7Br%7D%7BL%7D)
 
-where E<sub>c0</sub> = 50 keV, E<sub>c1</sub>=100 keV and L is the half-side of the screen. A README file in the same directory explains how to compile and run the program _beamscreen_image.c_.
+where E<sub>c0</sub> = 50 keV, E<sub>c1</sub>=100 keV and L is the half-side of the screen. A README file in the same directory explains how to compile and run the program beamscreen_image.c.
 
 The simulation can be run by typing the command:
 
@@ -96,11 +96,11 @@ The simulation can be run by typing the command:
 
 The output image is stored in the file _image.dat_.
 
-The file _spectrum_detector.dat_ defines an energy sensitive detector with 25 energy bins, which can be used to visualize the intensity as a function of the energy. The simulation can be run by typing the command:
+The file spectrum_detector.dat defines an energy sensitive detector with 25 energy bins, which can be used to visualize the intensity as a function of the energy. The simulation can be run by typing the command:
 
 > xrmc input_spectrum.dat
 
-The results are stored in the file _image_spectrum.dat_, which contains a stack of 25 images, one for each energy bin. The following igure shows the output image for the central bin (energy between 74 and 76 keV). Image size: 400 &times; 400
+The results are stored in the file image_spectrum.dat, which contains a stack of 25 images, one for each energy bin. The following igure shows the output image for the central bin (energy between 74 and 76 keV). Image size: 400 &times; 400
 
 ![Example of image produced using the beamsource/beamscreen devices. This image represents the  central energy bin (energy between 74 and 76 keV). This example is described by comments in the corresponding input files.](../wiki/figures/cylindbscreen.pdf)
 
@@ -108,7 +108,7 @@ The results are stored in the file _image_spectrum.dat_, which contains a stack 
 
 **Directory**: 
 
-The sample is a 100 mm diameter PMMA (Polymethyl methacrylate) wire. The source-object distance z<sub>1</sub> and the object-detector distance z<sub>12</sub> are 23 m and 3.5 m, respectively. The source size is 100 mm FWHM (42.5 mm standard deviation). The detector pixel size is 0.5 mm. The source is monochromatic, with E = 17 keV. The unconvoluted image is stored in the file _image.dat_. The image convoluted to take into account the source size is stored in the file _convoluted_image.dat_ . The following figure shows the unconvoluted and the convoluted images. Image size: 800 × 800
+The sample is a 100 mm diameter PMMA (Polymethyl methacrylate) wire. The source-object distance z<sub>1</sub> and the object-detector distance z<sub>12</sub> are 23 m and 3.5 m, respectively. The source size is 100 mm FWHM (42.5 mm standard deviation). The detector pixel size is 0.5 mm. The source is monochromatic, with E = 17 keV. The unconvoluted image is stored in the file _image.dat_. The image convoluted to take into account the source size is stored in the file convoluted_image.dat. The following figure shows the unconvoluted and the convoluted images. Image size: 800 × 800
 
 ![Example of phase-contrast imaging experiment simulation. The sample is a 100 mm diameter PMMA (Polymethyl methacrylate) wire. The source-object distance z1 and the object-detector distance z12 are 23 m and 3.5 m, respectively. The source size is 100 mm FWHM (42.5 mm standard deviation). The detector pixel size is 0.5 mm. The source is monochromatic, with E = 17 keV. Figure (a) represents the unconvoluted image, while figure (b) represents the image convoluted to take into account the source size. Image size: 800 × 800. Figures (c) and (d) represent the intensity profile for the unconvoluted and for the convoluted images, respectively.](../wiki/figures/phasecontrast.pdf)
 
