@@ -34,9 +34,12 @@ xmimsim-manual.pdf: $(SOURCES) $(OBJECTS)
 	    -e 's/BEGINSUP/$$^{/g' \
 	    -e 's/ENDSUP/}$$/g' \
 	    -e 's/^BEGCAP\(.\{1,\}\)ENDCAPFILE\(.\{1,\}\)ENDFILE/\\begin{figure}[htb]\\begin{center}\\includegraphics[width=1.0\\textwidth]{\2}\\caption{\1}\\end{center}\\end{figure}/' \
+	    -e 's/}\\label.\{1,\}$$/}/' \
 	    $@.bkp > $@.bkp2
 	perl equation.pl $@.bkp2
-	gsed -e '/^\\label/s/\\_/_/g' $@.bkp2 > $@
+	gsed -e '/^\\label/s/\\_/_/g' \
+	    -e 's/ux5f/_/g' \
+	    $@.bkp2 > $@
 	rm -f $<.bkp $@.bkp $@.bkp2
 
 	
