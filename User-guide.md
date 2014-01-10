@@ -126,7 +126,7 @@ The program offers the opportunity to resample the continuous component after it
 * E<sub>Nl</sub> I<sub>xNl</sub> I<sub>yNl</sub> (real values): energy and intensities of the two polarization components of the N-th sampling point
 * ContinuousSpectrum
 	+ same as ContinuousSpectrumFile, but the spectrum is loaded inline rather than from an external file. Clearly, the _filename_ parameter is not used in this case
-*Resample _val_
+* Resample _val_
 	+ _val_ = 0: do not resample continuous spectrum;
 	+ _val_ = 1: resample continuous component of the spectrum;
 	+ If _val_ = 1, the following arguments must also be provided:
