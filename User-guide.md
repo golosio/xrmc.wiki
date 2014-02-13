@@ -297,11 +297,11 @@ The sample geometry is described through a set of quadrics, which are used to de
 
 ![equation](http://latex.codecogs.com/svg.latex?%5Csum_%7Bi%2Cj%3D1%7D%5E3x_iQ_%7Bij%7Dx_j%2B%5Csum_%7Bi%3D1%7D%5E3P_ix_i%2BR%3D0)
 
-If we define _x<sub>0</sub>_ = 1, then the general quadric may be compactly written in vector and matrix notation as:
+If we define _x<sub>4</sub>_ = 1, then the general quadric may be compactly written in vector and matrix notation as:
 
 ![equation](http://latex.codecogs.com/svg.latex?xAx%5ET%3D0)
 
-where _x_ =( _x<sub>0</sub>_ , _x<sub>1</sub>_ , _x<sub>2</sub>_ , _x<sub>3</sub>_ ), _x<sup>T</sup>_ the transpose of _x_ (a column vector) and _A_ is a 4 x 4 matrix with _A<sub>ij</sub>_ for _i_, _j_ = 1,...,3, _A<sub>0i</sub>_ = _A<sub>i0</sub>_ = _P<sub>i</sub>_ and _A<sub>00</sub>_. The matrix _A_ must be symmetric, thus _A<sub>ij</sub>_ = _A<sub>ji</sub>_, &forall; _i_, _j_ = 0,...,3.
+where _x_ =( _x<sub>1</sub>_ , _x<sub>2</sub>_ , _x<sub>3</sub>_ , _x<sub>4</sub>_ ), _x<sup>T</sup>_ the transpose of _x_ (a column vector) and _A_ is a 4 x 4 matrix with _A<sub>ij</sub>_ for _i_, _j_ = 1,...,3, _A<sub>4i</sub>_ = _A<sub>i4</sub>_ = _P<sub>i</sub>_ and _A<sub>44</sub>_. The matrix _A_ must be symmetric, thus _A<sub>ij</sub>_ = _A<sub>ji</sub>_, &forall; _i_, _j_ = 1,...,4.
 A quadric divides the space in two regions, one with _xAx<sup>T</sup>_ &gt; 0, the other with _xAx<sup>T</sup>_ &lt; 0.
 We will call those two regions space _outside_ the quadric (or _external_ space) and space _inside_ the quadric (or _internal_ space), respectively, no matter whether the quadric is closed or not. Whenever a unit vector normal to the quadric surface has to be defined, by default we will assume that is is oriented toward the external space. Examples of quadrics are planes, ellipsoids, cylinders.
 
@@ -312,9 +312,9 @@ We will call those two regions space _outside_ the quadric (or _external_ space)
 
 #### Commands
 
-* Quadric _A<sub>00</sub>_ _A<sub>01</sub>_ _A<sub>02</sub>_ _A<sub>03</sub>_ _A<sub>11</sub>_ _A<sub>12</sub>_ _A<sub>13</sub>_ _A<sub>22</sub>_ _A<sub>23</sub>_ A<sub>33</sub>
+* Quadric _A<sub>11</sub>_ _A<sub>12</sub>_ _A<sub>13</sub>_ _A<sub>14</sub>_ _A<sub>22</sub>_ _A<sub>23</sub>_ _A<sub>24</sub>_ _A<sub>33</sub>_ _A<sub>34</sub>_ A<sub>44</sub>
 	+ Generic quadric defined by its elements contents. Since the matrix has to be symmetric, only 10 elements are used.
-* Plane _x<sub>0</sub>_ _y<sub>0</sub>_ z<sub>0</sub>_ u<sub>x</sub>_ _u<sub>y</sub>_ _u<sub>z</sub>_
+* Plane _x<sub>0</sub>_ _y<sub>0</sub>_ _z<sub>0</sub>_ _u<sub>x</sub>_ _u<sub>y</sub>_ _u<sub>z</sub>_
 	+ Plane containing the point ( _x<sub>0</sub>_ , _y<sub>0</sub>_ , _z<sub>0</sub>_ ) with normal vector ( _u<sub>x</sub>_ , _u<sub>y</sub>_ , _u<sub>z</sub>_ ).
 * Ellipsoid _x<sub>0</sub>_ _y<sub>0</sub>_ _z<sub>0</sub>_ _R<sub>x</sub>_ _R<sub>y</sub>_ _R<sub>z</sub>_
 	+ Ellipsoid with principal axis parallel to the main axis, centered in ( _x<sub>0</sub>_ , _y<sub>0</sub>_ , _z<sub>0</sub>_ ) with semi-axes _R<sub>x</sub>_ , _R<sub>y</sub>_ , _R<sub>z</sub>_ .
