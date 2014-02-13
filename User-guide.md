@@ -301,7 +301,7 @@ If we define _x<sub>4</sub>_ = 1, then the general quadric may be compactly writ
 
 ![equation](http://latex.codecogs.com/svg.latex?xAx%5ET%3D0)
 
-where _x_ =( _x<sub>1</sub>_ , _x<sub>2</sub>_ , _x<sub>3</sub>_ , _x<sub>4</sub>_ ), _x<sup>T</sup>_ the transpose of _x_ (a column vector) and _A_ is a 4 x 4 matrix with _A<sub>ij</sub>_ for _i_, _j_ = 1,...,3, _A<sub>4i</sub>_ = _A<sub>i4</sub>_ = _P<sub>i</sub>_ and _A<sub>44</sub>_. The matrix _A_ must be symmetric, thus _A<sub>ij</sub>_ = _A<sub>ji</sub>_, &forall; _i_, _j_ = 1,...,4.
+where _x_ =( _x<sub>1</sub>_ , _x<sub>2</sub>_ , _x<sub>3</sub>_ , _x<sub>4</sub>_ ), _x<sup>T</sup>_ the transpose of _x_ (a column vector) and _A_ is a 4 x 4 matrix with _A<sub>ij</sub>_ for _i_, _j_ = 1,...,3, _A<sub>4i</sub>_ = _A<sub>i4</sub>_ = _P<sub>i</sub>_ and _A<sub>44</sub>_ = _R_. The matrix _A_ must be symmetric, thus _A<sub>ij</sub>_ = _A<sub>ji</sub>_, &forall; _i_, _j_ = 1,...,4.
 A quadric divides the space in two regions, one with _xAx<sup>T</sup>_ &gt; 0, the other with _xAx<sup>T</sup>_ &lt; 0.
 We will call those two regions space _outside_ the quadric (or _external_ space) and space _inside_ the quadric (or _internal_ space), respectively, no matter whether the quadric is closed or not. Whenever a unit vector normal to the quadric surface has to be defined, by default we will assume that is is oriented toward the external space. Examples of quadrics are planes, ellipsoids, cylinders.
 
