@@ -1,0 +1,63 @@
+\documentclass[11pt,a4paper,oneside,titlepage]{article}
+
+\usepackage[xetex]{graphicx}
+\usepackage[space]{grffile}
+%\usepackage[utf8x]{inputenc}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+%\newfontfamily\greekfont[Script=Greek]{Linux Libertine O}
+
+
+\usepackage[plainpages=false]{hyperref}
+
+
+\setlength{\parindent}{0cm}
+
+%\setromanfont{TeX Gyre Pagella}
+
+\title{XRMC: the definitive manual\\\small{Version 6.4.3}}
+\author{Tom Schoonjans\\Universit\`a degli Studi di Sassari}
+\begin{document}
+
+\begin{titlepage}
+\begin{center}
+\vspace{1cm}
+\Large{Università degli Studi di Sassari\\}
+\vspace{3.0cm}
+\Huge{\bfseries{XRMC\\}}
+\vspace{3.0cm}
+\huge{\bfseries{The definitive manual\\}}
+\vspace{3.0cm}
+\Large{Version 6.4.3\\}
+\vspace{3.0cm}
+\textsc{\large{Bruno Golosio\\}}
+\textsc{\large{Tom Schoonjans\\}}
+\textsc{\large{Antonio Brunetti\\}}
+\textsc{\large{Giovanni Luca Masala\\}}
+\textsc{\large{Piernicola Oliva\\}}
+\vfill
+{\large \today}
+\end{center}
+\end{titlepage}
+
+
+\tableofcontents
+\newpage
+
+\section{Introduction}
+\input{Home}
+
+\section{Installation instructions}
+\input{Installation-instructions}
+\section{User guide}
+\input{User-guide}
+\section{Advanced usage}
+\input{Advanced-usage}
+\section{Description of the C++ classes}
+\input{Description-of-the-XRMC-classes}
+\section{Examples}
+\input{Examples}
+\section{References and addtional resources}
+\input{References-and-additional-resources}
+
+\end{document}
