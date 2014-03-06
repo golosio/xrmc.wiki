@@ -8,8 +8,6 @@ As is true for all non-trivial software, XRMC is not free of bugs. We try and fi
 
 The software package is being developed at the University of Sassari by Bruno Golosio, Tom Schoonjans, Antonio Brunetti, Giovanni Luca Masala and Piernicola Oliva
 
-**A [workshop](http://www.esrf.eu/home/events/conferences/monte-carlo-simulation-tools-for-x-ray-imaging-and-fluorescence.html) on Monte Carlo simulation tools for X-ray imaging and fluorescence is being organized on February 24 and 25 at the ESRF (Grenoble, France) that includes tutorial sessions on [xraylib](http://github.com/tschoonj/xraylib), [XMI-MSIM](http://github.com/tschoonj/xmimsim) and [XRMC](http://github.com/golosio/xrmc).**
-
 ## Table of contents
 
 * **[Download and installation instructions](wiki/Installation-instructions)**
