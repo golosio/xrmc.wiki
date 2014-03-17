@@ -1,8 +1,8 @@
 * **[Direction-dependent beam intensity and energy spectrum](#direction-dependent-beam-intensity-and-energy-spectrum)**
 	* **[The anisotropicsource and the intensityscreen devices](#the-anisotropicsource-and-the-intensityscreen-devices)**
-	* **[The beamsource and the beamscreen devices](#the-beamsource-and-the-beamscreen-device)**
+	* **[The beamsource and the beamscreen devices](#the-beamsource-and-the-beamscreen-devices)**
 * **[Simulation of a realistic imaging detector response](#simulation-of-a-realistic-imaging-detector-response)**
-* **[Free-space propagation contrast imaging](#free-space-propagation-contrast-imaging)**
+* **[Free-space propagation phase contrast imaging](#free-space-propagation-phase-contrast-imaging)**
 * **[The XMI-MSIM plug-in](#the-xmi-msim-plug-in)**
 	* **[Energy dispersive x-ray fluorescence detector response function](#energy-dispersive-x-ray-fluorescence-detector-response-function)**
 	* **[Generic x-ray tube emission spectrum: Ebel model](#generic-x-ray-tube-emission-spectrum-ebel-model)**
