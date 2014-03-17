@@ -1,23 +1,23 @@
-* **[Direction-dependent beam intensity and energy spectrum](#advanced_beam_spectrum)**
-	* **[The anisotropicsource and the intensityscreen devices](#anisotropic_source)**
-	* **[The beamsource and the beamscreen devices](#beam_source_screen)**
-* **[Simulation of a realistic imaging detector response](#imaging_detector_response)**
-* **[Free-space propagation contrast imaging](#free_space_phase_contrast)**
-* **[The XMI-MSIM plug-in](#xmi_msim_plugin)**
-	* **[Energy dispersive x-ray fluorescence detector response function](#edxrf_response_xmi_msim)**
-	* **[Generic x-ray tube emission spectrum: Ebel model](#ebel_model_tube)**
+* **[Direction-dependent beam intensity and energy spectrum](#direction-dependent-beam-intensity-and-energy-spectrum)**
+	* **[The anisotropicsource and the intensityscreen devices](#the-anisotropicsource-and-the-intensityscreen-devices)**
+	* **[The beamsource and the beamscreen devices](#the-beamsource-and-the-beamscreen-device)**
+* **[Simulation of a realistic imaging detector response](#simulation-of-a-realistic-imaging-detector-response)**
+* **[Free-space propagation contrast imaging](#free-space-propagation-contrast-imaging)**
+* **[The XMI-MSIM plug-in](#the-xmi-msim-plug-in)**
+	* **[Energy dispersive x-ray fluorescence detector response function](#energy-dispersive-x-ray-fluorescence-detector-response-function)**
+	* **[Generic x-ray tube emission spectrum: Ebel model](#generic-x-ray-tube-emission-spectrum-ebel-model)**
 
-This section covers some advanced topics that may be of interest to expert users. Some of the devices that will be discussed here inherit (remember: all devices are C++ objects) properties from other devices that have been explained in the [User guide](../wiki/User-guide#using_the_program).
+This section covers some advanced topics that may be of interest to expert users. Some of the devices that will be discussed here inherit (remember: all devices are C++ objects) properties from other devices that have been explained in the [User guide](../wiki/User-guide#using-the-program).
 
-## <a id="advanced_beam_spectrum"></a>Direction-dependent beam intensity and energy spectrum
+## Direction-dependent beam intensity and energy spectrum
 
 These paragraphs describes special devices used to define a beam with direction-dependent intensity and/or spectrum.
 
-### <a id="anisotropic_source"></a>The anisotropicsource and the intensityscreen devices
+### The anisotropicsource and the intensityscreen devices
 
 The _anisotropicsource_ and the _intensityscreen_ devices are used to describe a source with intensity that depends on the emission direction. Note that for these devices the energy spectrum does not depend on the direction: if the user desires that not only the intensity, but also the spectrum depends on the direction, he should rather use the _beamsource-beamscreen_ devices, described in the following section.
 
-The anisotropicsource input file has exactly the same format as the [source file](../wiki/User-guide#source_file), the only differences being the device type, specified after the Newdevice command, and an additional input device, of the intensityscreen type.
+The anisotropicsource input file has exactly the same format as the [source file](../wiki/User-guide#the-source-file), the only differences being the device type, specified after the Newdevice command, and an additional input device, of the intensityscreen type.
 
 #### anisotropicsource device file header
 
@@ -63,10 +63,10 @@ The intensityscreen device represents the beam intensity distribution on an idea
 	+ _val7_ (real) rotation angle θ (degrees);
 
 
-### <a id="beam_source_screen"></a>The beamsource and the beamscreen devices
+### The beamsource and the beamscreen devices
 
 The _beamsource_ and the _beamscreen_ devices are used to describe a source with both the intensity and the energy spectrum that depends on the emission direction.
-The beamsource input file has exactly the same format as the [source file](../wiki/User-guide#source_file), the only differences being the device type, specified after the Newdevice command, and the input device, which is of type beamscreen instead of spectrum.
+The beamsource input file has exactly the same format as the [source file](../wiki/User-guide#the-source-file), the only differences being the device type, specified after the Newdevice command, and the input device, which is of type beamscreen instead of spectrum.
 
 #### beamsource device file header
 
@@ -127,7 +127,7 @@ The beamscreen device represents the direction-dependent beam intensity and ener
 	+ _val4_ _val5_ _val6_(real values): u<sub>x</sub>, u<sub>y</sub>, u<sub>z</sub>;
 	+ _val7_ (real) rotation angle θ (degrees);
 
-## <a id="imaging_detector_response"></a>Simulation of a realistic imaging detector response
+## Simulation of a realistic imaging detector response
 
 A realistic imaging detector response can be simulated by issuing additional commands in the detectorarray input file. Such commands are used to define the detector _point spread function_ (PSF), the source size and the detector efficiency versus energy.
 The x/y projections of the detector PSF and of the source size are modeled by the superposition of one or more Gaussian functions. Those function can be fixed (not dependent on energy) or energy dependent. In the latter case, the parameters of all Gaussians (height, mean, sigma) for each energy bin are loaded from a separate file.
@@ -191,13 +191,13 @@ The x/y projections of the detector PSF and of the source size are modeled by th
 	+ ...
 	+ h<sub>1</sub> x<sub>1</sub> &sigma;<sub>1</sub> h<sub>2</sub> x<sub>2</sub> &sigma;<sub>2</sub> ... h<sub>N</sub> x<sub>N</sub> &sigma;<sub>N</sub>: last energy bin
 
-## <a id="free_space_phase_contrast"></a>Free-space propagation phase contrast imaging
+## Free-space propagation phase contrast imaging
 
 The x-ray phase contrast imaging techniques are based on the observation of interference patterns produced when an x-ray beam partially or totally coherent crosses an object characterized by variation in the real part of the refractive index with position. In a typical setup for this type of experiment, the radiation produced by a relatively small x-ray source acquires partial coherence during propagation in free space, crosses an object placed at relatively large distance from the source, and produces an image on an observation plane (screen).
 
 The method used by XRMC for phase contrast imaging simulation is described in ref. [4]. Such method can be used for monochromatic as well as for polychromatic sources. Furthermore, while other methods are valid only in the approximation of relatively large source-object distance, the method used by XRMC is suitable also in the case of small source-object distance. On the other hand, the thin-sample approximation is used: assuming that the object is thin along the radiation propagation direction, the deviation of the x-ray paths inside the object from straight lines can be neglected.
 
-Phase contrast imaging experiments can be simulated in XRMC by using the special device _phcdetector_, which inherits all the variable names and commands of the [detectorarray](../wiki/User-guide#detector_file) device, but has additional commands specific for phase contrast imaging. All the devices that can be used for imaging experiments can also be used for phase contrast imaging, except for the detectorarray device, which is replaced by the phcdetector device.
+Phase contrast imaging experiments can be simulated in XRMC by using the special device _phcdetector_, which inherits all the variable names and commands of the [detectorarray](../wiki/User-guide#the-detector-file) device, but has additional commands specific for phase contrast imaging. All the devices that can be used for imaging experiments can also be used for phase contrast imaging, except for the detectorarray device, which is replaced by the phcdetector device.
 
 **Note**: the detector pixel size Lx × Ly must satisfy the inequality:
 
@@ -210,7 +210,7 @@ where Z<sub>12</sub> is the object detector distance and &lambda; is the radiati
 * Newdevice phcdetector
 * _name_ (string)
 
-#### Additional commands:
+#### Additional commands
 
 * Z<sub>12</sub> _val_
 	+ _val_ (real value): Distance between object plane and detector;
@@ -221,19 +221,19 @@ where Z<sub>12</sub> is the object detector distance and &lambda; is the radiati
 	+ additional rows and columns at the top, bottom, left and right sides of the detector, used for interpolation (NIB<sub>x</sub> &times; NIB<sub>y</sub>);
 	+ val1, val2 (integer values): number of additional columns (NIB<sub>x</sub>) at the left and right sides, and additional rows (NIB<sub>y</sub>) at the top and bottom of the detector; those additional pixels are not included in the simulation, but they are used to interpolate the complex values of the transmission function from the border of the simulated image to the flat field values, to avoid discontinuities at the border in the simulated phase contrast image. If you are not sure of which values you should use, simply do not use this command, so that the default values will be used. 
 
-## <a id="xrmc_xmi_msim"></a>The XMI-MSIM plug-in
+## The XMI-MSIM plug-in
 
 A plug-in was developed that allows xrmc to exploit some of the capabilities of the [XMI-MSIM](https://github/tschoonj/xmimsim/wiki) package. This requires however, that when compiling XRMC, a full installation of XMI-MSIM is already present on the system. In order to obtain XMI-MSIM, the user is referred to XMI-MSIMs [Download and installation instructions](https://github.com/tschoonj/xmimsim/wiki/Installation-instructions).
 
 For users interested in writing plug-ins for XRMC, it is highly recommended to have a look at the source code of the XRMC-XMI-MSIM plug-in for inspiration.
 
-### <a id="edxrf_response_xmi_msim"></a>Energy dispersive x-ray fluorescence detector response function
+### Energy dispersive x-ray fluorescence detector response function
 
 XMI-MSIM contains a number of routines that allow one to generate a detector response function for energy-dispersive x-ray fluorescence (ED-XRF) detectors. This is includes support for the Gaussian detector broadening, escape peaks (fluorescence and Compton) as well as peak pile-up (sum peaks).
 
 For a full description, the reader is referred to [Schoonjans et al (2012)](http://dx.doi.org/10.1016/j.sab.2012.03.011).
 
-Invoking this detector response function is done in XRMC through defining a _detectorconvolute_ device, which inherits from [detectorarray](../wiki/User-guide#detector_file).
+Invoking this detector response function is done in XRMC through defining a _detectorconvolute_ device, which inherits from [detectorarray](../wiki/User-guide#the-detector-file).
 
 #### detectorconvolute device file header
 
@@ -258,11 +258,11 @@ Invoking this detector response function is done in XRMC through defining a _det
 * Noise _val_
 	+ _val_ (real value): the result of random fluctuations in thermally generated leakage currents within the detector itself and in the early stages of the amplifier components. Contributes to the Gaussian broadening (keV);
 
-### <a id="ebel_model_tube"></a>Generic x-ray tube emission spectrum: Ebel model
+### Generic x-ray tube emission spectrum: Ebel model
 
 The _spectrum\_ebel_ device offered by the XMI-MSIM plug-in allows the user to generate x-ray tube emission spectra based on a number of parameters. The model that is implemented in XMI-MSIM is based on the work of Prof. Horst Ebel. More information can be found in his [1999](http://dx.doi.org/10.1002%2F%28SICI%291097-4539%28199907%2F08%2928%3A4%3C255%3A%3AAID-XRS347%3E3.0.CO%3B2-Y) and [2003](http://dx.doi.org/10.1002/xrs.610) papers.
 
-This device inherits from the [spectrum](../wiki/User-guide#spectrum_file) device.
+This device inherits from the [spectrum](../wiki/User-guide#the-spectrum-file) device.
 
 #### spectrum_ebel device file header
 
