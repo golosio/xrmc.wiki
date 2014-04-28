@@ -103,6 +103,11 @@ Ubuntu Saucy 13.10:
     deb [arch=amd64] http://lvserver.ugent.be/apt/ubuntu saucy stable  
     deb-src http://lvserver.ugent.be/apt/ubuntu saucy stable  
 
+Ubuntu Trusty 14.04:
+
+    deb [arch=amd64] http://lvserver.ugent.be/apt/ubuntu trusty stable  
+    deb-src http://lvserver.ugent.be/apt/ubuntu trusty stable  
+
 When the sources.list file contains the correct download locations, update the apt cache by running:
 
 > `sudo apt-get update`
