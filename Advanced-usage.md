@@ -2,6 +2,7 @@
 	* **[The anisotropicsource and the intensityscreen devices](#the-anisotropicsource-and-the-intensityscreen-devices)**
 	* **[The beamsource and the beamscreen devices](#the-beamsource-and-the-beamscreen-devices)**
 * **[Simulation of a realistic imaging detector response](#simulation-of-a-realistic-imaging-detector-response)**
+* **[Radionuclide sources](#radionuclide-sources)**
 * **[Free-space propagation phase contrast imaging](#free-space-propagation-phase-contrast-imaging)**
 * **[The XMI-MSIM plug-in](#the-xmi-msim-plug-in)**
 	* **[Energy dispersive x-ray fluorescence detector response function](#energy-dispersive-x-ray-fluorescence-detector-response-function)**
@@ -190,6 +191,33 @@ The x/y projections of the detector PSF and of the source size are modeled by th
 	+ h<sub>1</sub> x<sub>1</sub> &sigma;<sub>1</sub> h<sub>2</sub> x<sub>2</sub> &sigma;<sub>2</sub> ... h<sub>N</sub> x<sub>N</sub> &sigma;<sub>N</sub>: first energy bin
 	+ ...
 	+ h<sub>1</sub> x<sub>1</sub> &sigma;<sub>1</sub> h<sub>2</sub> x<sub>2</sub> &sigma;<sub>2</sub> ... h<sub>N</sub> x<sub>N</sub> &sigma;<sub>N</sub>: last energy bin
+
+## Radionuclides sources
+
+XRMC provides access to xraylib's database of commonly used X-ray and gamma emitting radionuclides. Instead of defining all the emitted energies and corresponding intensities in a _spectrum_ device, use the _radionuclide_ device, which inherits from the former.
+
+#### radionuclide device file header
+
+* Newdevice radionuclide
+* _name_ (string)
+
+#### Commands
+
+* Unit _val_
+	+ Radioactive activity unit
+	+ _val_ (string): must be either mCi, Ci, GBq or Bq. mCi is the default.
+* Activity _val_
+	+ _val_ (strictly positive real number): number of desintegrations per second. 100 is the default.
+* RadioNuclideSource _val_
+	+ _val_ (string): type of source. For a list of available sources, check out the [xraylib online calculator](http://lvserver.ugent.be). 
+* LoopFlag _val_
+	+ energy extraction method:
+	+ _val_ = 0: extract extract random energies on the whole spectrum;
+	+ _val_ = 1: loop on all lines and sampling points;
+* LinePhotonNum _val_
+	+ _val_ (integer): multiplicity of events for each line in spectrum;
+* End
+	+ End of file.
 
 ## Free-space propagation phase contrast imaging
 
