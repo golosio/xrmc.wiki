@@ -1,32 +1,32 @@
-* **[Getting started](#getting_started)**
-* **[Using the program](#using_the_program)**
-	* **[The main input file](#main_input file)**
-	* **[The spectrum file](#spectrum_file)**
-	* **[The source file](#source_file)**
-	* **[The detector file](#detector_file)**
-	* **[The composition file](#composition_file)**
-	* **[The quadric array file](#quadricarray_file)**
-	* **[The three-dimensional object geometry description file](#geom3d_file)**
-	* **[The sample file](#sample_file)**
-	* **[The output file](#output_file)**
+* **[Getting started](#getting-started)**
+* **[Using the program](#using-the-program)**
+	* **[The main input file](#the-main-input-file)**
+	* **[The spectrum file](#the-spectrum-file)**
+	* **[The source file](#the-source-file)**
+	* **[The detector file](#the-detector-file)**
+	* **[The composition file](#the-composition-file)**
+	* **[The quadric array file](#the-quadric-array-file)**
+	* **[The three-dimensional object geometry description file](#the-three-dimensional-object-geometry-description-file)**
+	* **[The sample file](#the-sample-file)**
+	* **[The output file](#the-output-file)**
 
 
 
 
-## <a id="getting_started"></a>Getting started
+## Getting started
 
 This section contains some basic recommendations for new XRMC users.
 
 * It can be useful to start working with existing examples, which are described in section 6. You should select the example that is the closest to the experimental conditions that you want to simulate. First, run the example as is and analyze the obtained results. Next, modify the example in order to replicate the desired simulation conditions. It is better that you modify one device file at a time, so that in case something does not work as expected, it should not be too hard to track down the origin of the problem.
 * The current version of XRMC does not include tools to visualize the experimental setup. However, you can use the program itself to visualize radiographic projections of the sample. Even if you want to run a simulation with a single element detector (for instance if you are simulating a spectroscopy measurement) it can be useful to define also a second source and an array detector, such as those used in the imaging examples, loaded by a second input file, used only for visualization purpose. This way you can verify the sample geometry.
-* If the sample geometry does not look as expected, try to visualize only one three-dimensional object at a time. You can do this easily by commenting all the lines corresponding to the other objects in the _geom3d_ file, as described in the [section the three-dimensional object geometry description file](#geom3d_file).
-* When defining the geometric description of the sample, pay particular attention to XRMCs limitations in defining three-dimensional objects, as outlined in a [later section](#geom3d_file).
+* If the sample geometry does not look as expected, try to visualize only one three-dimensional object at a time. You can do this easily by commenting all the lines corresponding to the other objects in the _geom3d_ file, as described in the [section covering the three-dimensional object geometry description file](#the-three-dimensional-object-geometry-description-file).
+* When defining the geometric description of the sample, pay particular attention to XRMCs limitations in defining three-dimensional objects, as outlined in a [later section](#the-three-dimensional-object-geometry-description-file).
 
-## <a id="using_the_program"></a>Using the program
+## Using the program
 
 Before running XRMC, you must prepare the input files that describe the experimental setup that you want to simulate. Those files include a main input file, a parameter file and some device files. The term device refers to a C++ object that is created to be used by the simulation and whose parameters are loaded from the corresponding file. It is not necessarily a physical device. For instance, the phase (material) array and the sample are considered to be devices. Each device file consists of a header that specifies the type and name of the device, a list of commands or variable names, and finally the “End” command. The order of commands/variable names is generally not important, unless they are part of the same group (for instance, the atomic number and weight percent of the elements in a material), as described in the following paragraphs. Each command/variable name can be followed by one or more arguments (real values, integer values or strings, depending on the command). Command/variable names need not to be in the same line. Comments can be inserted in all input files by preceding them by any of the following characters: ';', '!' or '#'. XRMC is case sensitive. Most commands and variable names in the input files follow the CamelCase convention, i.e. the first letter of each concatenated word is capitalized. The following paragraphs describe the commands that can be used in all device files used by the program. Although all variables have a default value, and therefore most commands are not mandatory, it is strongly recommended to explicitly assign a value to all variables in the input files. 
 
-### <a id="main_input_file"></a>The main input file
+### The main input file
 
 The main input file specifies the commands for loading all device files, the command for running the simulation and the command for saving the output in a file. 
 A device is created, and its parameters are loaded from a file, through the command:
@@ -57,7 +57,7 @@ Finally, the result of the simulation is saved by the command
 
 where _devicename_ has the same meaning as described for the previous command, _dataname_ is a name associated to the data that should be saved, and _filename_ is the name of the file used to save the results. The allowed entries for _dataname_ depend on the device; for the _detectorarray_ device  the only allowed entry is _Image_.
 
-### <a id="spectrum_file"></a>The spectrum file
+### The spectrum file
 
 The source spectrum is modeled as the sum of two components: a set of discrete lines and a continuous component. The radiation can be unpolarized, partially polarized or totally polarized. The lines can have a Gaussian or a Dirac &delta; distribution (the latter one being simply a particular case of Gaussian distribution with &sigma; = 0).  Each line is specified by its mean energy E<sub>l</sub>, by its intensity I<sub>l</sub> and by &sigma;<sub>l</sub>.
 
@@ -139,7 +139,7 @@ The program offers the opportunity to resample the continuous component after it
 The total number of generated events is given by the product of the multiplicities in the spectrum, in the interactions with the sample and in the detector pixels.
 
 
-### <a id="source_file"></a>The source file
+### The source file
 
 The current version of the code assumes that the x-ray beam is produced by a point source or by an extended source with a three-dimensional Gaussian distribution. A local coordinate system is associated to the source, specified by the vector position of the origin rs and by the orthonormal unit vectors **i<sub>s</sub>**, **j<sub>s</sub>** and **k<sub>s</sub>** (see Fig. 1), which are the directions of the local x, y, and z axis, respectively. The local z axis represents the main source direction, while the local x and y axes are used to define the beam polarization and angular aperture. Let &theta;<sub>s</sub> and &phi;<sub>s</sub> be the polar and azimuthal angle, respectively, relative to the source coordinate system. The user can specify the angular apertures &theta;<sub>x</sub> and &theta;<sub>y</sub> in the x and in the y direction, respectively. In general, the angular aperture of the source is elliptical and it is defined by the inequality:
 	
@@ -180,7 +180,7 @@ The source intensity distribution is assumed to be uniform within the solid angl
 
 If **i<sub>s</sub>** is not perpendicular to **k<sub>s</sub>**, then xrmc will replace it with a vector parallel to the same plane, but perpendicular to **k<sub>s</sub>**. If **k<sub>s</sub>** or **i<sub>s</sub>** are not unit vectors then they will be normalized by the program. The vector **j<sub>s</sub>** is computed by the program, so that **i<sub>s</sub>**, **j<sub>s</sub>** and **k<sub>s</sub>** constitute an orthonormal basis set.
 
-### <a id="detector_file"></a>The detector file
+### The detector file
 
 In general, the program can simulate two-dimensional array detectors with energy binning for each pixel. A single element detector can be simulated as a special case of array detector with only one pixel. The pixel shape can be defined as rectangular or elliptical. The latter possibility is particularly useful when a round, single element detector has to be simulated.
 A local coordinate system is associated to the detector, specified by the vector position of its geometric center rd and by the orthonormal unit vectors **i<sub>d</sub>**, **j<sub>d</sub>** and **k<sub>d</sub>** (see Fig. 1), which are the directions of the local x, y, and z axis, respectively. The local z axis is perpendicular to the detector surface, while the local x and y axes are parallel to the detector rows and columns, respectively.
@@ -268,7 +268,7 @@ Only if energy binning is used, i.e. if pixel content type is 2 or 3:
 
 If **i<sub>d</sub>** is not perpendicular to **k<sub>d</sub>**, then xrmc will replace it with a vector parallel to the same plane, but perpendicular to **k<sub>d</sub>**. If **k<sub>d</sub>** or **i<sub>d</sub>** are not unit vectors then they will be normalized by the program. The vector **j<sub>d</sub>** is computed by the program, so that **i<sub>d</sub>**, **j<sub>d</sub>** and **k<sub>d</sub>** constitute an orthonormal basis set.
 
-### <a id="composition_file"></a>The composition file
+### The composition file
 
 The materials that compose the sample are called _phases_. A composition file is used to list all the phases and to characterize them by their mass density and by their composition, i.e. the chemical formulas and weight fractions of the compounds that compose them. Each phase is assumed to be homogeneous. Phases are referred to by their user-defined names. There is a predefined phase named _Vacuum_ with mass density equal to zero and no elements. This is the phase that fill the _universe_. If the user wants to simulate an experiment in a different medium (e.g. in air) he should first define it. However, only a finite region of space can be filled by a phase different from vacuum. The chemical formulas are parsed with the [CompoundParser](https://github.com/tschoonj/xraylib/wiki/The-xraylib-API-list-of-all-functions#wiki-compoundparser) function of _xraylib_: examples of accepted formulas are `H20` (water) and `Ca5(PO4)3F` (fluor apatite).
 
@@ -291,7 +291,7 @@ The materials that compose the sample are called _phases_. A composition file is
 * End
 	+ End of file.
 
-### <a id="quadricarray_file"></a>The quadric array file
+### The quadric array file
 
 The sample geometry is described through a set of quadrics, which are used to define the surfaces of solid objects. A quadric is a surface in the three-dimensional space defined as the locus of zeros of a quadratic polynomial. The general quadric is defined by the algebraic equation:
 
@@ -335,7 +335,7 @@ We will call those two regions space _outside_ the quadric (or _external_ space)
 * End
 	+ End of file.
 
-### <a id="geom3d_file"></a>The three-dimensional object geometry description file
+### The three-dimensional object geometry description file
 
 A solid _object_ is defined as a solid shape delimited by a set of quadric surfaces that separates the space inside from the space outside it. The quadrics delimiting an object must be properly oriented, in such a way that their normal vectors are directed outward with respect to the object itself.
 
@@ -344,7 +344,7 @@ A solid _object_ is defined as a solid shape delimited by a set of quadric surfa
 * An object may contain other objects, or it may be contained in another object, as far as their delimiting surfaces are not in contact.
 
 All objects must be contained in a finite region of space, called sample region.
-The user is required to assign the phases (see [the composition file](#composition_file)) that are found inside and outside the object. For this purpose one can use the phases defined in the composition file, or from the [NIST materials database](http://physics.nist.gov/cgi-bin/Star/compos.pl). In the latter case, make sure that all spaces are preceded by a backslash. This functionality is offered through xraylibs `GetCompoundDataNISTByName` function.
+The user is required to assign the phases (see [the composition file](#the-composition-file)) that are found inside and outside the object. For this purpose one can use the phases defined in the composition file, or from the [NIST materials database](http://physics.nist.gov/cgi-bin/Star/compos.pl). In the latter case, make sure that all spaces are preceded by a backslash. This functionality is offered through xraylibs `GetCompoundDataNISTByName` function.
 
 #### geom3d device file header
 
@@ -370,7 +370,7 @@ The user is required to assign the phases (see [the composition file](#compositi
 * End
 	+ End of file.
 
-### <a id="sample_file"></a>The sample file
+### The sample file
 
 When a photon exits from the source or when it is produced by a scattering or fluorescence emission process, its trajectory is characterized by its position vector **r<sub>ph</sub>** and by its direction vector **u<sub>ph</sub>**. The program evaluates the intersection of this trajectory with the quadric surfaces delimiting the objects, and divide it in N<sub>s</sub> steps with uniform phases. Each step is a segment of the trajectory delimited by its intersection with different objects. There are two possible modalities of extracting the next interaction position:
 
@@ -410,9 +410,9 @@ The first option reflects the traditional Monte Carlo approach. The second is so
 
 As discussed previously, the total number of generated events is given by the product of the multiplicities in the spectrum, in the interactions with the sample and in the detector pixels.
 
-### <a id="output_file"></a>The output file
+### The output file
 
-By default, the output file is saved in raw binary format. The detector bin contents are written in C _double_ format (64 bit real). If you prefer to save the data in ascii format, you can use the _AsciiFlag_ command, which is described in the [_detectorarray_](#detector_file) file section.
+By default, the output file is saved in raw binary format. The detector bin contents are written in C _double_ format (64 bit real). If you prefer to save the data in ascii format, you can use the _AsciiFlag_ command, which is described in the [_detectorarray_](#the-detector-file) file section.
 
 The total number of entries is:
 

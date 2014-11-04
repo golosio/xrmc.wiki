@@ -1,24 +1,24 @@
 In this section we will cover all of the C++ classes that are defined in XRMC, and that can be extended by the users in order to create custom devices.
 
-* **[Vector and matrix operations](#vectors_and_matrices)**
-* **[The photon class](#photon_class)**
-* **[The device and bodydevice classes](#device_bodydevice_classes)**
-* **[The source class](#source_class)**
-* **[The spectrum class](#spectrum_class)**
-* **[The phase class](#phase_class)**
-* **[The composition class](#composition_class)**
-* **[The quadric class](#quadric_class)**
-* **[The quadricarray class](#quadricarray_class)**
-* **[The qvolume class](#qvolume_class)**
-* **[The geom3d class](#geom3d_class)**
-* **[The path class](#path_class)**
-* **[The sample class](#sample_class)**
-* **[The detectorarray class](#detectorarray_class)**
+* **[Vector and matrix operations](#vector-and-matrix-operations)**
+* **[The photon class](#the-photon-class)**
+* **[The device and bodydevice classes](#the-device-and-bodydevice-classes)**
+* **[The source class](#the-source-class)**
+* **[The spectrum class](#the-spectrum-class)**
+* **[The phase class](#the-phase-class)**
+* **[The composition class](#the-composition-class)**
+* **[The quadric class](#the-quadric-class)**
+* **[The quadricarray class](#the-quadricarray-class)**
+* **[The qvolume class](#the-qvolume-class)**
+* **[The geom3d class](#the-geom3d-class)**
+* **[The path class](#the-path-class)**
+* **[The sample class](#the-sample-class)**
+* **[The detectorarray class](#the-detectorarray-class)**
 
 
 
 
-## <a id="vectors_and_matrices"/>Vector and matrix operations
+## Vector and matrix operations
 
 Many of the calculations made by the program involve operations on three-dimensional vectors and on 3 &times; 3 or 4 &times; 4 real matrices. For such reason, three specialized classes, _vect3_, _matr3_ and _matr4_ have been implemented. Those classes exploit the operator overloading feature of the C++ programming language in order to represent vector and matrix operations in a natural and readable manner. For instance, a change of coordinates from the local coordinate system associated to a device to the absolute coordinate system of XRMC can be expressed by the vector operation:
 
@@ -50,7 +50,7 @@ The matr3/matr4 member variables are the 9/16 matrix elements, while their main 
 * rotation matrix of an angle &theta; around an axis with direction **u**;
 
 
-## <a id="photon_class"/>The photon class
+## The photon class
 
 XRMC uses a specialized photon class to describe x-ray photon transport and interaction with matter. A local coordinate system is associated with the photon, with the direction of the three axes x, y, and z defined by three unit vectors **i<sub>ph</sub>**, **j<sub>ph</sub>**, **k<sub>ph</sub>** , with **k<sub>ph</sub>** the photon direction, **i<sub>ph</sub>** the polarization vector, which is always perpendicular to the photon direction, and **j<sub>ph</sub>**, the unit vector perpendicular to both **i<sub>ph</sub>** and **k<sub>ph</sub>**. The other variables that describe the photon state are its energy _E_ and its weight _w_.
 The main member variables of the photon class are:
@@ -75,7 +75,7 @@ The main member functions of the photon class are:
 * int Incoherent(int Z): generates an inelastic scattering process.
 
 
-## <a id="device_bodydevice_classes"/>The device and bodydevice classes
+## The device and bodydevice classes
 
 In XRMC the term device refers to a C++ object that is created in order to be used by the simulation, and whose parameters are loaded from the corresponding file. It does not necessarily correspond to a physical device. For instance, the phase (material) array and the sample are considered to be devices. The term device is also the name of the abstract base class from which all concrete device classes are derived. The member variables of the device class are:
 
@@ -112,7 +112,7 @@ Each device can be connected to one or more input devices. The following figure 
 
 ![C++ classes associated to the main XRMC devices and connections used in a standard setup.](../wiki/figures/devicemap.pdf)
 
-## <a id="source_class"/>The source class
+## The source class
 
 The current version of the code assumes that the x-ray beam is produced by a point source or by an extended source with a three-dimensional Gaussian distribution. A local coordinate system is attached to the source, which is determined by the vector position of the origin **r<sub>s</sub>** and by the orthonormal unit vectors **i<sub>s</sub>** , **j<sub>s</sub>** and **k<sub>s</sub>** , which correspond to the directions of the local _x_ , _y_ , and _z_ axis, respectively. The local _z_ axis represents the main source direction, while the local _x_ and _y_ axes are used to define the beam polarization and angular aperture. Let &theta;<sub>s</sub> and &phi;<sub>s</sub> be the polar and azimuthal angle, respectively, relative to the source coordinate system. The user can specify the angular apertures &theta;<sub>x</sub> and &theta;<sub>y</sub> in the _x_ and in the _y_ direction, respectively. In general, the angular aperture of the source is elliptical and it is defined by the inequality:
 
@@ -137,7 +137,7 @@ The main member functions specific of the source class are:
 
 
 
-## <a id="spectrum_class"/>The spectrum class
+## The spectrum class
 
 The energy spectrum is modeled as the sum of two components: a set of discrete lines and a continuous component. The radiation can be unpolarized, partially polarized or completely polarized. The lines can have a Gaussian or a Dirac &delta; distribution (the latter one being simply a particular case of Gaussian distribution with &sigma; = 0).  Each line is specified by its mean energy, its intensity (two components if polarized), and its standard deviation.
 
@@ -187,7 +187,7 @@ The main member functions specific for the spectrum class are the following:
 * int Resample(): method for resampling the continuous spectrum.
 
 
-## <a id="phase_class"/>The phase class
+## The phase class
 
 The sample is composed of a number of materials called _phases_. Each phase is assumed to be homogeneous. Each phase is characterized by the number of atomic species that define it, through a list of the atomic numbers and weight fractions of these species, and by its mass density;
 
@@ -206,7 +206,7 @@ The main member functions are:
 * int AtomType(int *Z, double *mu_atom): extract the atomic species with which the interaction will occur;
 
 
-## <a id="composition_class"/>The composition class
+## The composition class
 
 The _composition_ class contains an array of the phases used by the simulation.
 
@@ -222,7 +222,7 @@ The main member function specific of this class is:
 * int Mu(double E): evaluates the absorption coefficient of each phase.
 
 
-## <a id="quadric_class"/>The quadric class
+## The quadric class
 
 The sample geometry is described through a set of quadric surfaces, which are used to define the surfaces of solid objects. A quadric is a surface in the three-dimensional space defined as the locus of zeros of a quadratic polynomial.
 
@@ -247,7 +247,7 @@ The main member functions of the quadric class are:
 * int Transform(matr4 M): congruence transform of the quadric with matrix M;
 * int SetElem(int i, int j, double elem): sets _A<sub>ij</sub>_ and _A<sub>ji</sub>_ to the value elem.
 
-## <a id="quadricarray_class"/>The quadricarray class
+## The quadricarray class
 
 The _quadricarray_ class contains an array of the quadrics used by the simulation. Its main member variables are:
 
@@ -255,7 +255,7 @@ The _quadricarray_ class contains an array of the quadrics used by the simulatio
 * quadric *Quadr: pointer to the quadric array;
 * quadric_map QuadricMap: map of the quadrics with their names.
 
-## <a id="qvolume"/>The qvolume class
+## The qvolume class
 
 A solid _object_ is defined as a solid shape demarcated by a set of quadric surfaces that separates the space inside from the space outside it. The quadrics limiting an object must be properly oriented, in such a way that their normal vectors are directed outward with respect to the object itself. 
 
@@ -275,7 +275,7 @@ Its main member function is:
 
 * int Intersect(vect3 x0, vect3 u, double *t, int *iph0, int *iph1, int *n_inters):  method for finding the intersections of a line with the object.
 
-## <a id="geom3d_class"/>The geom3d class
+## The geom3d class
 
 The _geom3d_ class contains an array of the three-dimensional objects used in the simulation.
 
@@ -295,7 +295,7 @@ The main method specific for the geom3d class is:
 * int Intersect(vect3 x0, vect3 u, double *t, int *iph0, int *iph1, int *n_inters): method for finding the intersections of a straight line with all quadrics demarcating the three-dimensional objects.
 
 
-## <a id="path_class"/>The path class
+## The path class
 
 When a photon leaves the source or when it was produced by a scattering or fluorescence emission process, it follows a straight trajectory defined by its position vector **r<sub>ph</sub>** and by its direction vector **u<sub>ph</sub>**.  The program evaluates the intersection of this trajectory with the quadric surfaces demarcating the objects, and divides it into N<sub>s</sub> steps with uniform phases. Each step is a segment of the trajectory delimited by its intersection with different objects. The path class holds information about the intersection of a trajectory with the quadrics and about the segments between consecutive intersections.
 
@@ -317,7 +317,7 @@ The main member functions are:
 * double WeightedStepLength(int *step_idx, double *weight): extract the next interaction position using the weighted steplength approach.
 
 
-## <a id="sample_class"/>The sample class
+## The sample class
 
 The _sample_ class is a container used to join the information about the sample composition, the geometrical description and the type of interactions that can occur in the sample. The main member variables of this class are:
 
@@ -340,7 +340,7 @@ The main member functions specific of the sample class are:
 * int Out_Photon_x1(photon *Photon, vect3 x1): generates an event with a photon forced to end on the point x1.
 
 
-## <a id="detectorarray_class"/>The detectorarray class
+## The detectorarray class
 
 In general, the program can simulate two-dimensional array detectors with energy binning for each pixel. A single element detector can be simulated as a special case of array detector with only one pixel. The pixel shape can be defined as rectangular or elliptical. The latter possibility is particularly useful when a round, single element detector has to be simulated.
 
