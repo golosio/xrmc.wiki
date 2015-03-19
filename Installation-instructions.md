@@ -116,5 +116,13 @@ The XMI-MSIM plug-in can be installed by executing
 
 ## Mac OS X
 
-A request has been submitted to [Macports](www.macports.org) for inclusion of XRMC into their repository. Installation instructions will be given when the package has been accepted. Until then, please [compile XRMC from source](#compiling-from-source).
+The easiest way to install XRMC on Mac OS X is through [Homebrew](http://brew.sh). After installing Homebrew, type in a terminal:
+
+> `brew install homebrew/science/xrmc`
+
+If the XMI-MSIM plug-in is required, type the following command instead:
+
+> `brew install homebrew/science/xrmc --with-xmi-msim`
+
+
 
