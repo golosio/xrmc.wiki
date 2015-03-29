@@ -49,7 +49,7 @@ The software can be easily removed using the Add/Remove Software utility in Cont
 
 ### Fedora, Centos and Scientific Linux
 
-To facilitate the installation on RPM based Linux distributions, the package includes a spec file which can be used to produce RPM packages for linux distributions that support them (Fedora, Red Hat etc). The developers have built 64-bit RPM packages of XRMC for the Fedora 19-20 and Redhat EL/CentOS/Scientific Linux 6 and 7 distributions. These can be downloaded from the RPM repository that is hosted by the X-ray Microspectroscopy and Imaging research group of Ghent University. Access to this repository can be obtained as follows for Fedora distros:
+To facilitate the installation on RPM based Linux distributions, the package includes a spec file which can be used to produce RPM packages for linux distributions that support them (Fedora, Red Hat etc). The developers have built 64-bit RPM packages of XRMC for the Fedora 19-21 and Redhat EL/CentOS/Scientific Linux 6 and 7 distributions. These can be downloaded from the RPM repository that is hosted by the X-ray Microspectroscopy and Imaging research group of Ghent University. Access to this repository can be obtained as follows for Fedora distros:
 
 > `su -c 'rpm -Uvh http://lvserver.ugent.be/yum/xmi-repo-key-fedora.noarch.rpm'`
 
@@ -116,5 +116,13 @@ The XMI-MSIM plug-in can be installed by executing
 
 ## Mac OS X
 
-A request has been submitted to [Macports](www.macports.org) for inclusion of XRMC into their repository. Installation instructions will be given when the package has been accepted. Until then, please [compile XRMC from source](#compiling-from-source).
+The easiest way to install XRMC on Mac OS X is through [Homebrew](http://brew.sh). After installing Homebrew, type in a terminal:
+
+> `brew install homebrew/science/xrmc`
+
+If the XMI-MSIM plug-in is required, type the following command instead:
+
+> `brew install homebrew/science/xrmc --with-xmi-msim`
+
+
 
