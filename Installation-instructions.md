@@ -102,20 +102,20 @@ Ubuntu Trusty 14.04:
     deb [arch=amd64] http://lvserver.ugent.be/apt/ubuntu trusty stable  
     deb-src http://lvserver.ugent.be/apt/ubuntu trusty stable  
 
-Ubuntu Utopic 14.10:
+Ubuntu Xenial 16.04:
 
-    deb [arch=amd64] http://lvserver.ugent.be/apt/ubuntu utopic stable  
-    deb-src http://lvserver.ugent.be/apt/ubuntu utopic stable
+    deb [arch=amd64] http://lvserver.ugent.be/apt/ubuntu xenial stable
+    deb-src http://lvserver.ugent.be/apt/ubuntu xenial stable
 
-Ubuntu Vivid 15.04:
+Ubuntu Yakkety 16.10:
 
-    deb [arch=amd64] http://lvserver.ugent.be/apt/ubuntu vivid stable
-    deb-src http://lvserver.ugent.be/apt/ubuntu vivid stable
+    deb [arch=amd64] http://lvserver.ugent.be/apt/ubuntu yakkety stable
+    deb-src http://lvserver.ugent.be/apt/ubuntu yakkety stable
 
-Ubuntu Wily 15.10:
+Ubuntu Zesty 17.04:
 
-    deb [arch=amd64] http://lvserver.ugent.be/apt/ubuntu wily stable
-    deb-src http://lvserver.ugent.be/apt/ubuntu wily stable
+    deb [arch=amd64] http://lvserver.ugent.be/apt/ubuntu zesty stable
+    deb-src http://lvserver.ugent.be/apt/ubuntu zesty stable
 
 When the sources.list file contains the correct download locations, update the apt cache by running:
 

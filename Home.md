@@ -4,9 +4,9 @@ XRMC is released under the terms of the [GPLv3](http://www.gnu.org/copyleft/gpl.
 
 Unfortunately we cannot provide any other support apart from the information contained within this manual, mostly because we do not have the resources to do so. Please do not write us emails asking for help with your simulations, or for explaining unexpected results.
 
-As is true for all non-trivial software, XRMC is not free of bugs. We try and fix bugs in every released version. In order to do this, we would like to ask all users to send us their bugreports, which should consist of the input-files that provoke the bug. Send reports to golosio@uniss.it.
+As is true for all non-trivial software, XRMC is not free of bugs. We try and fix bugs in every released version. In order to do this, we would like to ask all users to open issues on [GitHub](https://github.com/golosio/xrmc/issues) for their bugreports, which should consist of the input-files that provoke the bug.
 
-The software package is being developed at the University of Sassari by Bruno Golosio, Tom Schoonjans, Antonio Brunetti, Giovanni Luca Masala and Piernicola OlivaA.
+The software package is being developed at the University of Sassari by Bruno Golosio, Tom Schoonjans, Antonio Brunetti, Giovanni Luca Masala and Piernicola Oliva.
 
 We have recently published a manuscript covering most of the features implemented in XRMC: [B. Golosio, T. Schoonjans, A. Brunetti, P. Oliva, and G. L. Masala. Monte Carlo simulation of X-ray imaging and spectroscopy experiments using quadric geometry and variance reduction techniques. Computer Physics Communications, 2013](http://dx.doi.org/10.1016/j.cpc.2013.10.034). 
 You are kindly requested to include this paper in the reference list of your published work when you would decide to use XRMC for scientific purposes.
