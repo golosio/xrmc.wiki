@@ -312,19 +312,25 @@ We will call those two regions space _outside_ the quadric (or _external_ space)
 
 #### Commands
 
-* Quadric _A<sub>11</sub>_ _A<sub>12</sub>_ _A<sub>13</sub>_ _A<sub>14</sub>_ _A<sub>22</sub>_ _A<sub>23</sub>_ _A<sub>24</sub>_ _A<sub>33</sub>_ _A<sub>34</sub>_ A<sub>44</sub>
-	+ Generic quadric defined by its elements contents. Since the matrix has to be symmetric, only 10 elements are used.
-* Plane _x<sub>0</sub>_ _y<sub>0</sub>_ _z<sub>0</sub>_ _u<sub>x</sub>_ _u<sub>y</sub>_ _u<sub>z</sub>_
-	+ Plane containing the point ( _x<sub>0</sub>_ , _y<sub>0</sub>_ , _z<sub>0</sub>_ ) with normal vector ( _u<sub>x</sub>_ , _u<sub>y</sub>_ , _u<sub>z</sub>_ ).
-* Ellipsoid _x<sub>0</sub>_ _y<sub>0</sub>_ _z<sub>0</sub>_ _R<sub>x</sub>_ _R<sub>y</sub>_ _R<sub>z</sub>_
-	+ Ellipsoid with principal axis parallel to the main axis, centered in ( _x<sub>0</sub>_ , _y<sub>0</sub>_ , _z<sub>0</sub>_ ) with semi-axes _R<sub>x</sub>_ , _R<sub>y</sub>_ , _R<sub>z</sub>_ .
-* CylinderX _y_ _z_ _R<sub>y</sub>_ _R<sub>z</sub>_
-	+ Cylinder having the main axis parallel to the x axis with coordinates y, z on the yz plane, and having elliptical section with semi-axes _R<sub>y</sub>_ , _R<sub>z</sub>_ .
-* CylinderY _x_ _z_ _R<sub>x</sub>_ _R<sub>z</sub>_
-	+ Cylinder having the main axis parallel to the y axis with coordinates x, z on the xz plane, and having elliptical section with semi-axes _R<sub>x</sub>_ , _R<sub>z</sub>_ .
-* CylinderZ _x_ _y_ _R<sub>x</sub>_ _R<sub>y</sub>_
-	+ Cylinder having the main axis parallel to the z axis with coordinates x, y on the xy plane, and having elliptical section with semi-axes _R<sub>x</sub>_ , _R<sub>y</sub>_ .
-* Translate _&Delta;x_ _&Delta;y_ _&Delta;z_ 
+* Quadric _A<sub>11</sub>_ _A<sub>12</sub>_ _A<sub>13</sub>_ _A<sub>14</sub>_ _A<sub>22</sub>_ _A<sub>23</sub>_ _A<sub>24</sub>_ _A<sub>33</sub>_ _A<sub>34</sub>_ _A<sub>44</sub>_ _[BlockTransformAll]_
+    + Generic quadric defined by its elements contents. Since the matrix has to be symmetric, only 10 elements are used.
+    + If the _BlockTransformAll_ keyword is added at the end of this command, then this quadric will be not be affected by any future _RotateAll_ or _TranslateAll_ commands.
+* Plane _x<sub>0</sub>_ _y<sub>0</sub>_ _z<sub>0</sub>_ _u<sub>x</sub>_ _u<sub>y</sub>_ _u<sub>z</sub>_ _[BlockTransformAll]_
+    + Plane containing the point ( _x<sub>0</sub>_ , _y<sub>0</sub>_ , _z<sub>0</sub>_ ) with normal vector ( _u<sub>x</sub>_ , _u<sub>y</sub>_ , _u<sub>z</sub>_ ).
+    + If the _BlockTransformAll_ keyword is added at the end of this command, then this plane will be not be affected by any future _RotateAll_ or _TranslateAll_ commands.
+* Ellipsoid _x<sub>0</sub>_ _y<sub>0</sub>_ _z<sub>0</sub>_ _R<sub>x</sub>_ _R<sub>y</sub>_ _R<sub>z</sub>_ _[BlockTransformAll]_
+    + Ellipsoid with principal axis parallel to the main axis, centered in ( _x<sub>0</sub>_ , _y<sub>0</sub>_ , _z<sub>0</sub>_ ) with semi-axes _R<sub>x</sub>_ , _R<sub>y</sub>_ , _R<sub>z</sub>_ .
+    + If the _BlockTransformAll_ keyword is added at the end of this command, then this ellipsoid will be not be affected by any future _RotateAll_ or _TranslateAll_ commands.
+* CylinderX _y_ _z_ _R<sub>y</sub>_ _R<sub>z</sub>_ _[BlockTransformAll]_
+    + Cylinder having the main axis parallel to the x axis with coordinates y, z on the yz plane, and having elliptical section with semi-axes _R<sub>y</sub>_ , _R<sub>z</sub>_ .
+    + If the _BlockTransformAll_ keyword is added at the end of this command, then this cylinder will be not be affected by any future _RotateAll_ or _TranslateAll_ commands.
+* CylinderY _x_ _z_ _R<sub>x</sub>_ _R<sub>z</sub>_ _[BlockTransformAll]_
+    + Cylinder having the main axis parallel to the y axis with coordinates x, z on the xz plane, and having elliptical section with semi-axes _R<sub>x</sub>_ , _R<sub>z</sub>_ .
+    + If the _BlockTransformAll_ keyword is added at the end of this command, then this cylinder will be not be affected by any future _RotateAll_ or _TranslateAll_ commands.
+* CylinderZ _x_ _y_ _R<sub>x</sub>_ _R<sub>y</sub>_ _[BlockTransformAll]_
+    + Cylinder having the main axis parallel to the z axis with coordinates x, y on the xy plane, and having elliptical section with semi-axes _R<sub>x</sub>_ , _R<sub>y</sub>_ .
+    + If the _BlockTransformAll_ keyword is added at the end of this command, then this cylinder will be not be affected by any future _RotateAll_ or _TranslateAll_ commands.
+* Translate _&Delta;x_ _&Delta;y_ _&Delta;z_
 	+ Translate the position of the last defined quadric by ( _&Delta;x_ _&Delta;y_ _&Delta;z_ ).
 * Rotate _x<sub>0</sub>_ _y<sub>0</sub>_ _z<sub>0</sub>_ _u<sub>x</sub>_ _u<sub>y</sub>_ _u<sub>z</sub>_ _&theta;_
 	+ Rotate the last defined quadric around the axis passing through the point ( _x<sub>0</sub>_ , _y<sub>0</sub>_ , _z<sub>0</sub>_ ) and directed as ( _u<sub>x</sub>_ , _u<sub>y</sub>_ , _u<sub>z</sub>_ ) by an angle _&theta;_ (expressed in degrees).
