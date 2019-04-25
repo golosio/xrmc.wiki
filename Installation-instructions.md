@@ -78,39 +78,44 @@ The XMI-MSIM plug-in can be installed with:
 Packages were created for Debian and Ubuntu. Currently the following flavors are supported: Debian Jessie and Stretch and several Ubuntu versions.
 In order to access these packages using your favorite package manager, execute the following command to import our public key:
 
-> `curl http://lvserver.ugent.be/apt/xmi.packages.key | sudo apt-key add -`
+> `curl http://xmi-apt.tomschoonjans.eu/xmi.packages.key | sudo apt-key add -`
 
 Next, add the package download location corresponding to your distribution to the /etc/apt/sources.list file (as root):
 
 Debian Jessie:
 
-    deb http://lvserver.ugent.be/apt/debian jessie stable  
-    deb-src http://lvserver.ugent.be/apt/debian jessie stable
+      deb http://xmi-apt.tomschoonjans.eu/debian jessie stable
+      deb-src http://xmi-apt.tomschoonjans.eu/debian jessie stable
 
 Debian Stretch:
 
-    deb http://lvserver.ugent.be/apt/debian stretch stable  
-    deb-src http://lvserver.ugent.be/apt/debian stretch stable
+      deb http://xmi-apt.tomschoonjans.eu/debian stretch stable
+      deb-src http://xmi-apt.tomschoonjans.eu/debian stretch stable
 
 Ubuntu Trusty 14.04:
 
-    deb [arch=amd64] http://lvserver.ugent.be/apt/ubuntu trusty stable  
-    deb-src http://lvserver.ugent.be/apt/ubuntu trusty stable  
+      deb [arch=amd64] http://xmi-apt.tomschoonjans.eu/ubuntu trusty stable
+      deb-src http://xmi-apt.tomschoonjans.eu/ubuntu trusty stable
 
 Ubuntu Xenial 16.04:
 
-    deb [arch=amd64] http://lvserver.ugent.be/apt/ubuntu xenial stable
-    deb-src http://lvserver.ugent.be/apt/ubuntu xenial stable
+      deb [arch=amd64] http://xmi-apt.tomschoonjans.eu/ubuntu xenial stable
+      deb-src http://xmi-apt.tomschoonjans.eu/ubuntu xenial stable
 
-Ubuntu Zesty 17.04:
+Ubuntu Bionic 18.04:
 
-    deb [arch=amd64] http://lvserver.ugent.be/apt/ubuntu zesty stable
-    deb-src http://lvserver.ugent.be/apt/ubuntu zesty stable
+    deb [arch=amd64] http://xmi-apt.tomschoonjans.eu/ubuntu bionic stable
+    deb-src http://xmi-apt.tomschoonjans.eu/ubuntu bionic stable
 
-Ubuntu Artful 17.10:
+Ubuntu Cosmic 18.10:
 
-    deb [arch=amd64] http://lvserver.ugent.be/apt/ubuntu artful stable
-    deb-src http://lvserver.ugent.be/apt/ubuntu artful stable
+    deb [arch=amd64] http://xmi-apt.tomschoonjans.eu/ubuntu cosmic stable
+    deb-src http://xmi-apt.tomschoonjans.eu/ubuntu cosmic stable
+
+Ubuntu Disco 19.04:
+
+    deb [arch=amd64] http://xmi-apt.tomschoonjans.eu/ubuntu disco stable
+    deb-src http://xmi-apt.tomschoonjans.eu/ubuntu disco stable
 
 When the sources.list file contains the correct download locations, update the apt cache by running:
 
