@@ -92,10 +92,10 @@ Debian Stretch:
       deb http://xmi-apt.tomschoonjans.eu/debian stretch stable
       deb-src http://xmi-apt.tomschoonjans.eu/debian stretch stable
 
-Ubuntu Trusty 14.04:
+Debian Buster:
 
-      deb [arch=amd64] http://xmi-apt.tomschoonjans.eu/ubuntu trusty stable
-      deb-src http://xmi-apt.tomschoonjans.eu/ubuntu trusty stable
+      deb http://xmi-apt.tomschoonjans.eu/debian buster stable
+      deb-src http://xmi-apt.tomschoonjans.eu/debian buster stable
 
 Ubuntu Xenial 16.04:
 
@@ -138,5 +138,4 @@ The easiest way to install XRMC on Mac OS X is through [Homebrew](http://brew.sh
 If the XMI-MSIM plug-in is required, type the following command instead:
 
 > `brew install homebrew/science/xrmc --with-xmi-msim`
-
 
