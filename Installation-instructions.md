@@ -1,7 +1,7 @@
 * **[Compiling from source](#compiling-from-source)**
 * **[Windows installer](#windows-installer)**
 * **[Linux binary packages](#linux): [Fedora, Centos and Scientific Linux](#fedora-centos-and-scientific-linux) and [Debian and Ubuntu](#debian-and-ubuntu)**
-* **[Mac OS X](#mac-os-x)**
+* **[macOS](#macos)**
 
 ## Compiling from source
 
@@ -36,7 +36,7 @@ After installation, if the shell responds to the invocation of `xrmc` with a `co
 
 ## Windows installer
 
-An installer has been written that will facilitate deployment on the Windows operating system. Currently the included binaries are 32-bit only. The installation wizard will download and install its dependencies if necessary and/or required (xraylib and XMI-MSIM).
+An installer has been written that will facilitate deployment on the Windows operating system. The installation wizard will download and install its dependencies if necessary and/or required (xraylib and XMI-MSIM).
 The Windows installer can be downloaded from **[XRMC downloads](http://lvserver.ugent.be/xrmc/files)** repository.
 
 After installation, the user can launch simulations from the command-line through executing.
@@ -49,17 +49,17 @@ The software can be easily removed using the Add/Remove Software utility in Cont
 
 ### Fedora, Centos and Scientific Linux
 
-To facilitate the installation on RPM based Linux distributions, the package includes a spec file which can be used to produce RPM packages for linux distributions that support them (Fedora, Red Hat etc). The developers have built 64-bit RPM packages of XRMC for the officially supported Fedora and Redhat EL/CentOS/Scientific Linux 6 and 7 distributions. These can be downloaded from the RPM repository that is hosted by the X-ray Microspectroscopy and Imaging research group of Ghent University. Access to this repository can be obtained as follows for Fedora distros:
+To facilitate the installation on RPM based Linux distributions, the package includes a spec file which can be used to produce RPM packages for linux distributions that support them (Fedora, Red Hat etc). The developers have built 64-bit RPM packages of XRMC for the officially supported Fedora and Redhat EL/CentOS/Scientific Linux 7 and 8 distributions. These can be downloaded from the RPM repository that is hosted by the X-ray Microspectroscopy and Imaging research group of Ghent University. Access to this repository can be obtained as follows for Fedora distros:
 
 > `su -c 'rpm -Uvh http://lvserver.ugent.be/yum/xmi-repo-key-fedora.noarch.rpm'`
-
-for Red Hat EL 6 based distributions:
-
-> `su -c 'rpm -Uvh http://lvserver.ugent.be/yum/xmi-repo-key-6.0-1.el6.noarch.rpm'`
 
 and for Red Hat EL 7 based distributions:
 
 > `su -c 'rpm -Uvh http://lvserver.ugent.be/yum/xmi-repo-key-7.0-1.el7.noarch.rpm'`
+
+and for Red Hat EL 8 based distributions:
+
+> `su -c 'rpm -Uvh http://lvserver.ugent.be/yum/xmi-repo-key-8.0-1.el8.noarch.rpm'`
 
 The XRMC packages themselves can then be downloaded using yum:
 
@@ -75,42 +75,22 @@ The XMI-MSIM plug-in can be installed with:
 
 ### Debian and Ubuntu
 
-Packages were created for Debian and Ubuntu. Currently the following flavors are supported: Debian Jessie and Stretch and several Ubuntu versions.
+Packages were created for Debian and Ubuntu. Currently the following flavors are supported: Debian Buster and several Ubuntu versions.
 In order to access these packages using your favorite package manager, execute the following command to import our public key:
 
 > `curl http://xmi-apt.tomschoonjans.eu/xmi.packages.key | sudo apt-key add -`
 
 Next, add the package download location corresponding to your distribution to the /etc/apt/sources.list file (as root):
 
-Debian Jessie:
-
-      deb http://xmi-apt.tomschoonjans.eu/debian jessie stable
-      deb-src http://xmi-apt.tomschoonjans.eu/debian jessie stable
-
-Debian Stretch:
-
-      deb http://xmi-apt.tomschoonjans.eu/debian stretch stable
-      deb-src http://xmi-apt.tomschoonjans.eu/debian stretch stable
-
 Debian Buster:
 
       deb http://xmi-apt.tomschoonjans.eu/debian buster stable
       deb-src http://xmi-apt.tomschoonjans.eu/debian buster stable
 
-Ubuntu Xenial 16.04:
-
-      deb [arch=amd64] http://xmi-apt.tomschoonjans.eu/ubuntu xenial stable
-      deb-src http://xmi-apt.tomschoonjans.eu/ubuntu xenial stable
-
 Ubuntu Bionic 18.04:
 
     deb [arch=amd64] http://xmi-apt.tomschoonjans.eu/ubuntu bionic stable
     deb-src http://xmi-apt.tomschoonjans.eu/ubuntu bionic stable
-
-Ubuntu Disco 19.04:
-
-    deb [arch=amd64] http://xmi-apt.tomschoonjans.eu/ubuntu disco stable
-    deb-src http://xmi-apt.tomschoonjans.eu/ubuntu disco stable
 
 Ubuntu Eoan 19.10:
 
@@ -130,9 +110,9 @@ The XMI-MSIM plug-in can be installed by executing
 
 > `sudo apt-get install xrmc-xmimsim`
 
-## Mac OS X
+## macOS
 
-The easiest way to install XRMC on Mac OS X is through [Homebrew](http://brew.sh). After installing Homebrew, type in a terminal:
+The easiest way to install XRMC on macOS is through [Homebrew](https://brew.sh). After installing Homebrew, type in a terminal:
 
 > `brew install homebrew/science/xrmc`
 
